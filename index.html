@@ -4,307 +4,457 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yusra &amp; Huda Quiz</title>
-<meta name="description" content="A Madinah trivia game for kids, hosted by Yusra and Huda.">
-<meta name="theme-color" content="#7f9a62">
+<meta name="description" content="A Madinah quiz game for kids, hosted by Yusra and Huda.">
+<meta name="theme-color" content="#24533c">
+<meta property="og:title" content="Yusra & Huda's Madinah Quiz">
+<meta property="og:description" content="How much do you know about the city of the Prophet ﷺ? Play with friends and family!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
+/* Layout: one centered column over a painted Madinah landscape; a mihrab arch frames the hosts. */
 :root{
-  --sky1:#f6ecd4; --sky2:#ead6aa; --sand:#d9bf8c; --sand-dark:#b99a62;
-  --hill-far:#b8b98c; --hill-mid:#97a874; --hill-near:#6f8f55;
-  --green:#3f7d5c; --green-dark:#2c5c42; --green-soft:#e3eed8;
-  --ink:#3b3324; --ink-soft:#6b5d44; --card:#fffaf0; --line:#e5d6b4;
-  --good:#3f8f5a; --bad:#c0564a; --gold:#e1a93b;
+  color-scheme:light;
+  --sand-50:#fcf6e9; --sand-100:#f5e8cb; --sand-200:#ecd9ad; --sand-400:#d3b07a; --sand-600:#a8834c;
+  --green-300:#9cc4a4; --green-500:#3f7d5c; --green-700:#24533c; --green-900:#153526;
+  --gold:#d6a13a; --gold-soft:#f2d68f; --gold-deep:#a8761f;
+  --ink:#2c2619; --ink-soft:#6b5c40; --cream:#fffbf2; --line:#ead8b0;
+  --good:#2f8a55; --good-bg:#e3f4e6; --bad:#c2554a; --bad-bg:#fbe6e2;
+  --display:"Fredoka","Baloo 2",ui-rounded,"Nunito",system-ui,sans-serif;
+  --body:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -12px rgba(60,40,10,.35),0 2px 6px rgba(60,40,10,.08);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-:root{color-scheme:light}
-body{
-  background:var(--sky1); color:var(--ink);
-  font-family:"Nunito","Baloo 2",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
-  overflow-x:hidden; -webkit-tap-highlight-color:transparent;
-}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+body{background:var(--sand-100);color:var(--ink);font-family:var(--body);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
 
-/* ---------- scene (background) ---------- */
+/* ---------- landscape ---------- */
 #scene{position:fixed;inset:0;z-index:0;width:100%;height:100%}
 .app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;
-  padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
-.screen{width:100%;max-width:720px;display:none;flex-direction:column;align-items:center;gap:14px}
-.screen.on{display:flex;animation:pop .35s ease}
-@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  padding-block:max(12px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.screen{width:100%;max-width:640px;display:none;flex-direction:column;align-items:stretch;gap:16px}
+.screen.on{display:flex;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:.2;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-/* ---------- title ---------- */
-.title{text-align:center;margin-top:6px}
-.title small{display:block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-dark);font-size:.8rem}
-.title h1{margin:4px 0 0;font-size:clamp(1.9rem,7vw,3.1rem);line-height:1.05;color:var(--green-dark);
-  text-shadow:0 2px 0 #fff8e6,0 4px 10px rgba(80,60,20,.18)}
-.title h1 span{color:var(--gold)}
-.title p{margin:8px 0 0;color:var(--ink-soft);font-weight:700}
+/* ---------- shared pieces ---------- */
+.panel{background:linear-gradient(180deg,var(--cream),var(--sand-50));border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:var(--shadow);position:relative}
+.panel::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(214,161,58,.35);border-radius:22px;pointer-events:none}
+.label{font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 8px}
+.topbar{display:flex;align-items:center;gap:10px}
+.topbar .spacer{flex:1}
+.icon{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none;font-size:1.15rem;
+  background:var(--cream);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .15s}
+.icon:active{transform:scale(.94)}
+.chipbtn{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:16px;font-weight:800;color:var(--green-700);
+  background:var(--cream);border:1px solid var(--line);box-shadow:var(--shadow)}
+.cta{position:relative;font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:.01em;color:#fff;
+  background:linear-gradient(180deg,#4d9470,var(--green-500) 55%,var(--green-700));border-radius:20px;padding:16px 26px;
+  box-shadow:0 6px 0 var(--green-900),0 14px 24px -8px rgba(21,53,38,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .12s,box-shadow .12s}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--green-900),0 6px 12px -6px rgba(21,53,38,.6)}
+.cta small{display:block;font-family:var(--body);font-weight:800;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.ghost{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--green-700);background:var(--cream);border:1px solid var(--line);
+  border-radius:18px;padding:13px 20px;box-shadow:0 4px 0 var(--line)}
+.ghost:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > *{flex:1 1 140px}
 
-/* ---------- girls ---------- */
-.girls{display:flex;justify-content:center;gap:clamp(10px,5vw,48px);align-items:flex-end}
-.girl{display:flex;flex-direction:column;align-items:center;transition:transform .3s ease,filter .3s}
-.girl svg{width:clamp(96px,24vw,150px);height:auto;overflow:visible;filter:drop-shadow(0 6px 6px rgba(70,50,20,.18))}
-.girls.small .girl svg{width:clamp(64px,15vw,96px)}
-.tag{margin-top:4px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;
-  font-weight:900;color:var(--green-dark);display:flex;gap:8px;align-items:center;box-shadow:0 3px 0 var(--line)}
-.tag b{background:var(--green);color:#fff;border-radius:999px;min-width:28px;padding:1px 8px;text-align:center}
-.girl.dim{filter:saturate(.55) opacity(.7);transform:scale(.92)}
-.girl.turn .tag{border-color:var(--gold);box-shadow:0 3px 0 var(--gold),0 0 0 4px rgba(225,169,59,.25)}
-.girl.turn svg{animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.girl .arm{transition:transform .35s ease}
-.girl.cheer .arm-l{transform:rotate(120deg)}
-.girl.cheer .arm-r{transform:rotate(-120deg)}
-.girl.cheer svg{animation:jump .5s ease 2}
-@keyframes jump{40%{transform:translateY(-18px)}}
-.girl.sad svg{animation:shake .45s ease}
-@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+/* ---------- hero (start) ---------- */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.arch{width:min(100%,360px);height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(21,53,38,.28))}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:.9rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);margin-top:6px}
+h1{font-family:var(--display);font-weight:700;margin:0;font-size:clamp(2.3rem,9vw,3.6rem);line-height:.98;color:var(--green-900);
+  text-wrap:balance;text-shadow:0 2px 0 rgba(255,251,242,.9)}
+h1 em{font-style:normal;color:var(--gold-deep)}
+.hero-text{margin-top:-18px;position:relative;padding:10px 22px 14px;border-radius:26px;background:rgba(252,246,233,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px -14px rgba(60,40,10,.4)}
+.tagline{margin:6px 0 0;color:var(--ink-soft);font-weight:700;max-width:34ch}
 
-/* ---------- cards & buttons ---------- */
-.card{width:100%;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;
-  box-shadow:0 6px 0 var(--line),0 14px 30px rgba(80,60,20,.14)}
-.card h2{margin:0 0 10px;font-size:1.05rem;color:var(--green-dark)}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pill{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px;font-weight:800;text-align:center;
-  box-shadow:0 3px 0 var(--line);transition:transform .1s}
-.pill[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);box-shadow:0 3px 0 var(--green)}
-.pill span{display:block;font-weight:600;font-size:.85rem;color:var(--ink-soft)}
-.big{background:var(--green);color:#fff;font-weight:900;font-size:1.25rem;border-radius:999px;padding:14px 40px;
-  box-shadow:0 5px 0 var(--green-dark);transition:transform .1s}
-.big:active,.pill:active,.ans:active{transform:translateY(3px)}
-.big.alt{background:var(--card);color:var(--green-dark);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* segmented controls */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:18px;background:var(--sand-200);border:1px solid var(--line)}
+.seg button{padding:11px 8px;border-radius:14px;font-weight:800;color:var(--ink-soft);line-height:1.15;transition:background .2s,color .2s}
+.seg button span{display:block;font-weight:700;font-size:.78rem;opacity:.8}
+.seg button[aria-pressed="true"]{background:var(--cream);color:var(--green-700);box-shadow:0 2px 6px rgba(60,40,10,.15)}
+.setup{display:flex;flex-direction:column;gap:16px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:6px 12px 6px 6px;transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:var(--green-500);box-shadow:0 0 0 4px rgba(63,125,92,.15)}
+.field svg{width:40px;height:40px;flex:none}
+.field input{border:0;outline:0;background:none;min-width:0;width:100%;font-weight:800;font-size:1.05rem;padding:8px 0}
+.field input::placeholder{color:#b8a682}
+.vs{display:none}
+.names.team{grid-template-columns:1fr}
+
+/* ---------- avatars ---------- */
+.avatar{border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--sand-50),var(--sand-200));border:2px solid var(--cream);box-shadow:0 2px 6px rgba(60,40,10,.2);overflow:hidden}
 
 /* ---------- play ---------- */
-.bar{width:100%;display:flex;align-items:center;gap:10px}
-.prog{flex:1;height:14px;background:#fff8e6;border:2px solid var(--line);border-radius:999px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hill-mid),var(--green));transition:width .4s}
-.count{font-weight:900;color:var(--green-dark);white-space:nowrap}
-.iconbtn{width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line);
-  font-size:1.2rem;display:grid;place-items:center;box-shadow:0 3px 0 var(--line);flex:none}
-.who{font-weight:900;color:var(--ink-soft);text-align:center}
-.who b{color:var(--green-dark)}
-.q{font-size:clamp(1.25rem,4.6vw,1.7rem);font-weight:900;line-height:1.25;margin:0 0 14px;text-align:center}
+.prog{flex:1;height:12px;border-radius:999px;background:rgba(255,251,242,.8);border:1px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transition:width .5s}
+.count{font-family:var(--display);font-weight:600;color:var(--green-900);font-variant-numeric:tabular-nums;white-space:nowrap}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.board.team{grid-template-columns:1fr}
+.player{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:22px;background:rgba(255,251,242,.92);border:1.5px solid var(--line);
+  box-shadow:var(--shadow);transition:transform .3s,opacity .3s,border-color .3s;min-width:0}
+.player svg{width:54px;height:54px;flex:none}
+.player .nm{font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.player .nm small{display:block;font-family:var(--body);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.player .pts{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--green-700);font-variant-numeric:tabular-nums}
+.player.turn{border-color:var(--gold);box-shadow:0 0 0 4px rgba(214,161,58,.22),var(--shadow);transform:translateY(-2px)}
+.player.wait{opacity:.6}
+.player.bump .pts{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.5);color:var(--gold-deep)}}
+.qcard{padding:22px 18px 18px}
+.qnum{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.turnpill{font-weight:900;font-size:.85rem;color:var(--green-700);background:var(--good-bg);border-radius:999px;padding:5px 12px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q{font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,5vw,1.8rem);line-height:1.2;margin:0 0 16px;color:var(--green-900);text-wrap:balance}
 .answers{display:grid;gap:10px}
-.ans{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
-  border-radius:16px;padding:12px 14px;font-weight:800;font-size:clamp(1rem,3.8vw,1.15rem);box-shadow:0 4px 0 var(--line);
-  transition:transform .1s,background .2s,border-color .2s}
-.ans .let{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);color:var(--green-dark);font-weight:900}
-.ans.right{background:#e2f3e4;border-color:var(--good);box-shadow:0 4px 0 var(--good)}
+.ans{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;
+  padding:12px 14px;font-weight:800;font-size:clamp(1rem,3.9vw,1.12rem);line-height:1.25;box-shadow:0 4px 0 var(--line);transition:transform .1s,background .2s,border-color .2s}
+.ans:not(:disabled):hover{border-color:var(--green-300)}
+.ans:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ans .let{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:700;
+  background:var(--sand-100);color:var(--green-700)}
+.ans.right{background:var(--good-bg);border-color:var(--good);box-shadow:0 4px 0 var(--good)}
 .ans.right .let{background:var(--good);color:#fff}
-.ans.wrong{background:#f9e3df;border-color:var(--bad);box-shadow:0 4px 0 var(--bad)}
+.ans.wrong{background:var(--bad-bg);border-color:var(--bad);box-shadow:0 4px 0 var(--bad);animation:shake .4s}
 .ans.wrong .let{background:var(--bad);color:#fff}
+.ans.fade{opacity:.5}
 .ans:disabled{cursor:default}
-.ans.fade{opacity:.55}
-.fact{display:none;margin-top:14px;border-radius:16px;padding:14px;background:var(--green-soft);border:2px dashed var(--hill-mid)}
-.fact.on{display:block;animation:pop .3s ease}
-.fact .res{font-weight:900;font-size:1.15rem;margin-bottom:4px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fact{margin-top:16px;border-radius:20px;padding:16px;background:linear-gradient(180deg,#f1f7ea,#e6f0dc);border:1px solid #cfe0bf}
+.fact[hidden]{display:none}
+.fact .res{font-family:var(--display);font-weight:600;font-size:1.2rem;margin-bottom:6px}
 .fact .res.good{color:var(--good)} .fact .res.bad{color:var(--bad)}
-.fact p{margin:0 0 6px;line-height:1.45}
+.fact p{margin:0 0 8px;line-height:1.5}
 .fact .src{font-size:.85rem;color:var(--ink-soft);font-style:italic;margin:0}
-.next{margin-top:14px;display:none;justify-content:center}
-.next.on{display:flex}
+.next{margin-top:16px;width:100%}
 
-/* ---------- end ---------- */
-.result{text-align:center}
-.result h2{font-size:clamp(1.6rem,6vw,2.3rem);margin:0;color:var(--green-dark)}
-.result p{font-weight:800;color:var(--ink-soft);margin:6px 0 0}
-.stars{font-size:2rem;letter-spacing:4px}
-.review{width:100%}
-.review li{margin:0 0 10px;line-height:1.4}
-.review li b{color:var(--green-dark)}
-.review ul{padding-left:20px;margin:0}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-#confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall linear forwards}
+/* ---------- results ---------- */
+.trophy{text-align:center;padding-top:26px}
+.trophy .medal{width:92px;height:92px;margin:-70px auto 6px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;
+  background:radial-gradient(circle at 35% 30%,#fff3cf,var(--gold-soft) 45%,var(--gold));border:4px solid var(--cream);box-shadow:0 10px 24px -8px rgba(168,118,31,.7)}
+.trophy h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,7vw,2.5rem);margin:0;color:var(--green-900);text-wrap:balance}
+.trophy p{margin:6px 0 0;color:var(--ink-soft);font-weight:700}
+.stars{font-size:1.9rem;letter-spacing:6px;margin-top:6px}
+.scores{display:grid;gap:10px;margin-top:16px}
+.score-row{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:8px 14px 8px 8px;text-align:left}
+.score-row svg{width:48px;height:48px;flex:none}
+.score-row .nm{flex:1;font-family:var(--display);font-weight:600;font-size:1.15rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score-row .sc{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--green-700);font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);background:#fff3d6;border:1px solid var(--gold-soft);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+details.review summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:1.1rem;color:var(--green-700);list-style:none}
+details.review summary::-webkit-details-marker{display:none}
+details.review summary::after{content:" ▾";color:var(--gold-deep)}
+details.review[open] summary::after{content:" ▴"}
+details.review ul{margin:12px 0 0;padding-left:20px}
+details.review li{margin-bottom:10px;line-height:1.45}
+details.review li b{color:var(--green-700)}
+
+/* ---------- records ---------- */
+.rec-head{display:flex;align-items:center;gap:12px}
+.rec-head h2{font-family:var(--display);font-weight:700;font-size:1.9rem;margin:0;color:var(--green-900)}
+.rec-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rec-list li{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px 10px 8px}
+.rec-list li.top1{background:linear-gradient(90deg,#fff6dc,#fff);border-color:var(--gold-soft)}
+.rec-list .rk{font-family:var(--display);font-weight:700;font-size:1.3rem;text-align:center;color:var(--ink-soft)}
+.rec-list .who{min-width:0}
+.rec-list .who b{display:block;font-family:var(--display);font-weight:600;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-list .who span{font-size:.8rem;color:var(--ink-soft);font-weight:700}
+.rec-list .pct{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--green-700);text-align:right;font-variant-numeric:tabular-nums}
+.rec-list .pct small{display:block;font-family:var(--body);font-size:.75rem;color:var(--ink-soft);font-weight:800}
+.empty{text-align:center;color:var(--ink-soft);font-weight:700;padding:18px 8px;margin:0}
+.note{font-size:.82rem;color:var(--ink-soft);text-align:center;margin:0}
+.danger{color:var(--bad)}
+
+/* ---------- share sheet & toast ---------- */
+dialog{border:0;padding:0;background:none;max-width:min(440px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(21,53,38,.45);backdrop-filter:blur(3px)}
+.sheet{display:flex;flex-direction:column;gap:12px}
+.sheet h2{font-family:var(--display);font-weight:700;margin:0;font-size:1.6rem;color:var(--green-900)}
+.linkbox{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px}
+.linkbox input{flex:1;min-width:0;border:0;outline:0;background:none;font-weight:800;color:var(--green-700)}
+.linkbox button{flex:none;padding:10px 14px;border-radius:12px;font-weight:900;color:#fff;background:var(--green-500)}
+.wa{background:#25d366!important;color:#fff!important;box-shadow:0 4px 0 #1a9e4b!important;border:0!important;text-align:center;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:20;
+  background:var(--green-900);color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- confetti & motion ---------- */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.girl .arm{transition:transform .35s ease}
+.cheer .arm-l{transform:rotate(125deg)}
+.cheer .arm-r{transform:rotate(-125deg)}
+.cheer{animation:hop .55s ease 2}
+@keyframes hop{40%{transform:translateY(-10px)}}
+.lantern{transform-origin:180px 0;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
 
 @media (max-width:420px){
-  .choices{grid-template-columns:1fr}
-  .card{padding:14px;border-radius:20px}
+  .names:not(.team){grid-template-columns:1fr}
+  .panel{padding:16px;border-radius:24px}
+  .player svg{width:44px;height:44px}
+  .player .pts{font-size:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- ================= Background: tan sky, green mountains, Madinah ================= -->
+<!-- ================= Landscape: tan sky, green mountains, Madinah ================= -->
 <svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f7eed8"/><stop offset=".65" stop-color="#eedcb3"/><stop offset="1" stop-color="#e6cf9e"/>
+      <stop offset="0" stop-color="#f9f0dc"/><stop offset=".55" stop-color="#f3e2bb"/><stop offset="1" stop-color="#ecd29f"/>
     </linearGradient>
-    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#dcc391"/><stop offset="1" stop-color="#c9aa72"/>
-    </linearGradient>
-    <linearGradient id="uhud" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8fa46c"/><stop offset="1" stop-color="#6f8f55"/>
-    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#fbe3a0" stop-opacity=".9"/><stop offset="1" stop-color="#fbe3a0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc79b"/><stop offset="1" stop-color="#d9cfa3"/></linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb07a"/><stop offset="1" stop-color="#7d975e"/></linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c9a5c"/><stop offset="1" stop-color="#5e7e46"/></linearGradient>
+    <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6cd98"/><stop offset="1" stop-color="#cfa96c"/></linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e6c2" stop-opacity="0"/><stop offset="1" stop-color="#f6e6c2" stop-opacity=".75"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .12  0 0 0 .07 0"/></filter>
   </defs>
   <rect width="1200" height="800" fill="url(#sky)"/>
-  <circle cx="930" cy="170" r="70" fill="#f9e2a6" opacity=".9"/>
-  <circle cx="930" cy="170" r="105" fill="#f9e2a6" opacity=".25"/>
-  <!-- soft clouds -->
-  <g fill="#fffaf0" opacity=".8">
-    <ellipse cx="220" cy="140" rx="90" ry="22"/><ellipse cx="270" cy="124" rx="50" ry="22"/>
-    <ellipse cx="640" cy="90" rx="70" ry="16"/><ellipse cx="680" cy="78" rx="38" ry="16"/>
+  <circle cx="900" cy="200" r="190" fill="url(#sun)"/>
+  <g fill="#fffaf0" opacity=".75">
+    <path d="M120 170 q30-34 74-14 q22-30 66-10 q40 0 40 24 z"/><path d="M560 110 q22-24 56-10 q18-20 48-6 q28 2 28 16 z"/>
   </g>
-  <!-- far mountains (tan-green) -->
-  <path d="M0 470 L90 380 L170 430 L280 330 L380 420 L470 360 L560 440 L660 350 L760 420 L870 330 L980 410 L1080 350 L1200 420 L1200 800 L0 800Z" fill="#c4bf93"/>
-  <!-- mid mountains: Mount Uhud -->
-  <path d="M0 520 L120 430 L200 470 L330 360 L420 420 L520 380 L610 470 L700 500 L800 420 L900 450 L1000 380 L1110 450 L1200 430 L1200 800 L0 800Z" fill="url(#uhud)"/>
-  <path d="M330 360 L360 410 L340 440 L380 470 L420 420Z M1000 380 L1030 430 L1010 455 L1050 470 L1110 450Z" fill="#5f7d48" opacity=".45"/>
-  <!-- near hills -->
-  <path d="M0 600 Q180 520 380 580 T780 570 T1200 560 L1200 800 L0 800Z" fill="#98ab73"/>
-  <!-- Madinah skyline: green dome & minarets -->
-  <g transform="translate(560 470)">
-    <rect x="-150" y="70" width="300" height="60" fill="#efe2c2"/>
-    <rect x="-150" y="66" width="300" height="8" fill="#d8c59a"/>
-    <g fill="#efe2c2">
-      <rect x="-190" y="-10" width="16" height="140"/><rect x="174" y="-10" width="16" height="140"/>
-      <rect x="-60" y="-30" width="14" height="100"/><rect x="46" y="-30" width="14" height="100"/>
+  <path d="M0 470 L110 392 L190 430 L300 340 L400 418 L500 360 L590 432 L690 352 L790 420 L900 336 L1010 410 L1100 356 L1200 418 V800 H0Z" fill="url(#m1)"/>
+  <rect y="380" width="1200" height="140" fill="url(#haze)"/>
+  <path d="M0 528 L130 438 L210 474 L340 366 L430 428 L520 390 L610 472 L700 500 L800 424 L900 452 L1000 384 L1110 452 L1200 432 V800 H0Z" fill="url(#m2)"/>
+  <path d="M340 366 L372 414 L350 444 L392 476 L430 428Z M1000 384 L1034 432 L1012 458 L1056 474 L1110 452Z M130 438 L150 470 L136 490 L170 500 L210 474Z" fill="#4f6d3b" opacity=".35"/>
+  <path d="M0 610 Q160 528 360 584 T760 574 T1200 560 V800 H0Z" fill="url(#m3)"/>
+  <!-- Madinah: the Prophet's Mosque -->
+  <g transform="translate(600 486)">
+    <rect x="-170" y="72" width="340" height="66" rx="3" fill="#f3e8cc"/>
+    <rect x="-170" y="66" width="340" height="9" fill="#dcc89c"/>
+    <g fill="#e4d4ad">
+      <rect x="-150" y="92" width="18" height="30" rx="9"/><rect x="-112" y="92" width="18" height="30" rx="9"/><rect x="-74" y="92" width="18" height="30" rx="9"/>
+      <rect x="56" y="92" width="18" height="30" rx="9"/><rect x="94" y="92" width="18" height="30" rx="9"/><rect x="132" y="92" width="18" height="30" rx="9"/>
     </g>
-    <g fill="#d8c59a">
-      <rect x="-193" y="30" width="22" height="6"/><rect x="171" y="30" width="22" height="6"/>
-      <rect x="-63" y="5" width="20" height="5"/><rect x="43" y="5" width="20" height="5"/>
+    <g fill="#f6ecd3">
+      <rect x="-212" y="-22" width="18" height="160"/><rect x="194" y="-22" width="18" height="160"/>
+      <rect x="-70" y="-44" width="15" height="116"/><rect x="55" y="-44" width="15" height="116"/>
     </g>
-    <path d="M-190 -10 L-182 -38 L-174 -10Z M174 -10 L182 -38 L190 -10Z M-60 -30 L-53 -54 L-46 -30Z M46 -30 L53 -54 L60 -30Z" fill="#3f7d5c"/>
-    <rect x="-30" y="40" width="60" height="30" fill="#e6d6b0"/>
-    <path d="M-34 42 Q-34 -8 0 -16 Q34 -8 34 42Z" fill="#3f7d5c"/>
-    <path d="M-20 30 Q-16 -2 0 -8" stroke="#6fae86" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <rect x="-2" y="-30" width="4" height="16" fill="#e1a93b"/>
-    <g fill="#d1bd8f"><rect x="-130" y="86" width="16" height="26" rx="8"/><rect x="-96" y="86" width="16" height="26" rx="8"/><rect x="80" y="86" width="16" height="26" rx="8"/><rect x="114" y="86" width="16" height="26" rx="8"/></g>
+    <g fill="#d8c393">
+      <rect x="-216" y="24" width="26" height="7" rx="2"/><rect x="190" y="24" width="26" height="7" rx="2"/>
+      <rect x="-74" y="-4" width="23" height="6" rx="2"/><rect x="51" y="-4" width="23" height="6" rx="2"/>
+    </g>
+    <path d="M-212 -22 L-203 -56 L-194 -22Z M194 -22 L203 -56 L212 -22Z M-70 -44 L-62.5 -72 L-55 -44Z M55 -44 L62.5 -72 L70 -44Z" fill="#3f7d5c"/>
+    <rect x="-36" y="40" width="72" height="32" fill="#eadbb6"/>
+    <path d="M-40 44 Q-40 -12 0 -22 Q40 -12 40 44Z" fill="#3f7d5c"/>
+    <path d="M-24 34 Q-20 -4 0 -12" stroke="#7dba92" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+    <rect x="-2" y="-38" width="4" height="18" fill="#d6a13a"/><circle cx="0" cy="-40" r="4" fill="#d6a13a"/>
   </g>
-  <!-- ground -->
-  <path d="M0 640 Q300 600 600 630 T1200 620 L1200 800 L0 800Z" fill="url(#ground)"/>
-  <!-- palm trees -->
+  <path d="M0 650 Q300 604 620 636 T1200 622 V800 H0Z" fill="url(#dune)"/>
+  <path d="M0 720 Q280 690 560 712 T1200 700 V800 H0Z" fill="#c69d5e" opacity=".45"/>
   <g id="palm">
-    <path d="M150 700 Q140 620 160 560" stroke="#8a6a3d" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <g fill="#5f8a4e">
-      <path d="M160 560 Q110 540 80 570 Q120 550 160 562Z"/><path d="M160 560 Q200 530 240 560 Q200 548 160 562Z"/>
-      <path d="M160 560 Q130 510 90 515 Q135 525 158 562Z"/><path d="M160 560 Q190 505 230 510 Q190 525 162 562Z"/>
-      <path d="M160 560 Q160 515 170 495 Q168 530 162 562Z"/>
+    <path d="M152 712 Q138 630 160 560" stroke="#7d5c33" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M147 690 l14-4 M145 664 l15-4 M146 638 l15-4 M150 612 l14-4 M155 586 l12-4" stroke="#5e4424" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#5b8649">
+      <path d="M160 560 Q108 538 74 574 Q118 552 160 564Z"/><path d="M160 560 Q204 528 246 562 Q204 548 160 564Z"/>
+      <path d="M160 560 Q128 506 84 512 Q134 524 158 564Z"/><path d="M160 560 Q192 502 236 508 Q192 524 162 564Z"/>
+      <path d="M160 560 Q160 512 172 490 Q170 528 162 564Z"/>
     </g>
-    <g fill="#8a5a2b"><circle cx="154" cy="568" r="5"/><circle cx="164" cy="570" r="5"/></g>
+    <g fill="#8a5a2b"><circle cx="153" cy="569" r="5.5"/><circle cx="164" cy="571" r="5.5"/><circle cx="158" cy="577" r="5"/></g>
   </g>
-  <use href="#palm" transform="translate(880 10) scale(.9)"/>
-  <use href="#palm" transform="translate(1010 -40) scale(1.05)"/>
-  <use href="#palm" transform="translate(-60 -30) scale(1.1)"/>
+  <use href="#palm" transform="translate(880 14) scale(.9)"/>
+  <use href="#palm" transform="translate(1012 -44) scale(1.08)"/>
+  <use href="#palm" transform="translate(-64 -34) scale(1.12)"/>
+  <rect width="1200" height="800" filter="url(#grain)"/>
 </svg>
 
-<!-- Girl drawing (faceless, modest, green garments). Colours come from CSS variables. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="girl" viewBox="0 0 120 200">
-      <!-- shoes & legs -->
-      <rect x="44" y="172" width="10" height="16" fill="#f3e6cf"/><rect x="66" y="172" width="10" height="16" fill="#f3e6cf"/>
-      <ellipse cx="47" cy="190" rx="11" ry="6" fill="#7a4a2a"/><ellipse cx="73" cy="190" rx="11" ry="6" fill="#7a4a2a"/>
-      <!-- dress -->
-      <path d="M60 74 C44 75 38 92 35 118 L18 176 Q60 190 102 176 L85 118 C82 92 76 75 60 74Z" style="fill:var(--dress)"/>
-      <path d="M18 176 Q60 190 102 176 L100 170 Q60 183 20 170Z" style="fill:var(--trim)"/>
-      <g style="fill:var(--dots)" opacity=".75">
-        <circle cx="44" cy="130" r="2"/><circle cx="60" cy="122" r="2"/><circle cx="76" cy="130" r="2"/>
-        <circle cx="36" cy="155" r="2"/><circle cx="52" cy="148" r="2"/><circle cx="68" cy="148" r="2"/><circle cx="84" cy="155" r="2"/>
-        <circle cx="44" cy="168" r="2"/><circle cx="60" cy="164" r="2"/><circle cx="76" cy="168" r="2"/>
-        <circle cx="52" cy="104" r="2"/><circle cx="68" cy="104" r="2"/>
-      </g>
-      <!-- arms (rotate from shoulders when cheering) -->
-      <g class="arm arm-l" style="transform-origin:44px 88px">
-        <path d="M44 86 Q30 104 30 130" style="stroke:var(--trim)" stroke-width="13" fill="none" stroke-linecap="round"/>
-        <circle cx="30" cy="136" r="6.5" fill="#c98f5f"/>
-      </g>
-      <g class="arm arm-r" style="transform-origin:76px 88px">
-        <path d="M76 86 Q90 104 90 130" style="stroke:var(--trim)" stroke-width="13" fill="none" stroke-linecap="round"/>
-        <circle cx="90" cy="136" r="6.5" fill="#c98f5f"/>
-      </g>
-      <!-- hijab -->
-      <path d="M60 12 C32 12 26 40 30 62 C33 82 44 96 60 98 C76 96 87 82 90 62 C94 40 88 12 60 12Z" style="fill:var(--hijab)"/>
-      <path d="M82 70 Q100 84 94 108 Q86 96 78 88Z" style="fill:var(--hijab)"/>
-      <path d="M38 34 Q60 18 82 34" style="stroke:var(--hijab-line)" stroke-width="2.5" fill="none" opacity=".6"/>
-      <path d="M40 78 Q60 92 80 78" style="stroke:var(--hijab-line)" stroke-width="2.5" fill="none" opacity=".5"/>
-      <!-- face (faceless style, like the main game's illustrations) -->
-      <ellipse cx="60" cy="52" rx="18" ry="21" fill="#d29a6a"/>
-      <ellipse cx="60" cy="52" rx="18" ry="21" fill="none" stroke="#b97f52" stroke-width="1.5"/>
-    </symbol>
-  </defs>
-</svg>
+<!-- Girl drawing: faceless, modest, tan skin; colors come from CSS variables on each <svg>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><g id="girlTpl">
+  <ellipse cx="60" cy="194" rx="38" ry="5" fill="#3b2a12" opacity=".14"/>
+  <rect x="45" y="174" width="9" height="14" fill="#efe1c6"/><rect x="66" y="174" width="9" height="14" fill="#efe1c6"/>
+  <path d="M36 190 q0-8 11-8 q11 0 11 8 z M62 190 q0-8 11-8 q11 0 11 8 z" fill="#6e4426"/>
+  <!-- dress -->
+  <path d="M60 76 C45 77 39 92 36 116 L19 176 Q60 191 101 176 L84 116 C81 92 75 77 60 76Z" style="fill:var(--dress)"/>
+  <path d="M60 76 C45 77 39 92 36 116 L19 176 Q34 182 46 184 L50 118 C51 96 54 82 60 76Z" fill="#000" opacity=".07"/>
+  <path d="M48 124 L40 178 M60 122 L60 184 M72 124 L80 178" style="stroke:var(--dots)" stroke-width="1.6" opacity=".45" fill="none"/>
+  <path d="M19 176 Q60 191 101 176 L99 168 Q60 182 21 168Z" style="fill:var(--trim)"/>
+  <path d="M24 172 Q60 184 96 172" style="stroke:var(--dots)" stroke-width="1.5" stroke-dasharray="2 4" fill="none" opacity=".8"/>
+  <path d="M38 112 Q60 120 82 112 L83 120 Q60 128 37 120Z" style="fill:var(--trim)"/>
+  <circle cx="60" cy="119" r="4" fill="#e0b24f"/>
+  <!-- arms -->
+  <g class="arm arm-l" style="transform-origin:44px 90px">
+    <path d="M44 88 Q31 106 31 130" style="stroke:var(--trim)" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M26 128 h10" style="stroke:var(--dots)" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <circle cx="31" cy="137" r="6.5" fill="#c98f5f"/>
+  </g>
+  <g class="arm arm-r" style="transform-origin:76px 90px">
+    <path d="M76 88 Q89 106 89 130" style="stroke:var(--trim)" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M84 128 h10" style="stroke:var(--dots)" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <circle cx="89" cy="137" r="6.5" fill="#c98f5f"/>
+  </g>
+  <!-- hijab -->
+  <path d="M60 12 C31 12 25 40 29 63 C32 84 44 99 60 101 C76 99 88 84 91 63 C95 40 89 12 60 12Z" style="fill:var(--hijab)"/>
+  <path d="M83 70 Q103 86 96 114 Q86 100 77 90Z" style="fill:var(--hijab)"/>
+  <path d="M83 70 Q103 86 96 114 Q92 96 82 84Z" fill="#000" opacity=".08"/>
+  <path d="M60 12 C31 12 25 40 29 63 C32 84 44 99 60 101 C50 92 40 76 38 58 C36 36 44 18 60 12Z" fill="#000" opacity=".06"/>
+  <path d="M37 33 Q60 17 83 33" style="stroke:var(--hijab-line)" stroke-width="2.5" fill="none" opacity=".7"/>
+  <path d="M40 82 Q60 96 80 82" style="stroke:var(--hijab-line)" stroke-width="2.5" fill="none" opacity=".6"/>
+  <!-- face -->
+  <ellipse cx="60" cy="53" rx="18" ry="21" fill="#d29a6a"/>
+  <ellipse cx="55" cy="46" rx="9" ry="7" fill="#fff" opacity=".12"/>
+  <circle cx="49" cy="60" r="4" fill="#e07b62" opacity=".25"/><circle cx="71" cy="60" r="4" fill="#e07b62" opacity=".25"/>
+  <path d="M42 46 Q44 34 60 32 Q76 34 78 46" style="stroke:var(--hijab-line)" stroke-width="3" fill="none" opacity=".5"/>
+</g></svg>
 
 <div id="confetti"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <main class="app">
 
   <!-- ================= Start ================= -->
   <section class="screen on" id="start">
-    <div class="title">
-      <small>☪ Trivia time</small>
-      <h1>Yusra <span>&amp;</span> Huda's<br>Madinah Trivia</h1>
-      <p>How much do you know about the city of the Prophet ﷺ?</p>
+    <div class="topbar">
+      <span class="spacer"></span>
+      <button class="chipbtn" data-open="records">🏆 Records</button>
+      <button class="chipbtn" data-open="share">Share ↗</button>
     </div>
 
-    <div class="girls" id="startGirls"></div>
-
-    <div class="card">
-      <h2>How do you want to play?</h2>
-      <div class="choices" id="modeChoices">
-        <button class="pill" data-mode="vs" aria-pressed="true">⚔️ Yusra vs Huda<span>Take turns, collect stars</span></button>
-        <button class="pill" data-mode="team" aria-pressed="false">🤝 Together<span>Answer as one team</span></button>
-      </div>
-      <h2 style="margin-top:16px">How many questions?</h2>
-      <div class="choices" id="lenChoices">
-        <button class="pill" data-len="10" aria-pressed="true">⭐ Quick round<span>10 questions</span></button>
-        <button class="pill" data-len="999" aria-pressed="false">🌟 All of them<span id="allCount">all questions</span></button>
+    <div class="hero">
+      <svg class="arch" viewBox="0 0 360 300" role="img" aria-label="Yusra and Huda under an arch">
+        <defs>
+          <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6a4c"/><stop offset="1" stop-color="#173a2a"/></linearGradient>
+          <pattern id="stars" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M20 6 L24 16 L34 20 L24 24 L20 34 L16 24 L6 20 L16 16Z" fill="none" stroke="#d6a13a" stroke-width="1" opacity=".35"/>
+            <rect x="13" y="13" width="14" height="14" transform="rotate(45 20 20)" fill="none" stroke="#d6a13a" stroke-width="1" opacity=".22"/>
+          </pattern>
+          <clipPath id="archClip"><path d="M40 300 V140 Q40 40 180 14 Q320 40 320 140 V300Z"/></clipPath>
+        </defs>
+        <path d="M28 300 V138 Q28 30 180 0 Q332 30 332 138 V300Z" fill="#d6a13a"/>
+        <path d="M34 300 V139 Q34 35 180 7 Q326 35 326 139 V300Z" fill="#f2d68f"/>
+        <path d="M40 300 V140 Q40 40 180 14 Q320 40 320 140 V300Z" fill="url(#archFill)"/>
+        <rect width="360" height="300" fill="url(#stars)" clip-path="url(#archClip)"/>
+        <ellipse cx="180" cy="300" rx="150" ry="36" fill="#f2d68f" opacity=".18" clip-path="url(#archClip)"/>
+        <g class="lantern">
+          <line x1="180" y1="14" x2="180" y2="44" stroke="#d6a13a" stroke-width="2"/>
+          <path d="M168 44 h24 l-4 8 h-16z" fill="#d6a13a"/>
+          <path d="M170 52 h20 l4 22 q-14 8 -28 0z" fill="#f7d98a"/>
+          <path d="M174 56 h12 l2 16 q-8 4 -16 0z" fill="#fff6d8"/>
+          <path d="M166 74 h28 l-6 8 h-16z" fill="#d6a13a"/>
+        </g>
+        <svg class="girl" id="heroA" x="70" y="96" width="120" height="200" viewBox="0 0 120 200"></svg>
+        <svg class="girl" id="heroB" x="170" y="96" width="120" height="200" viewBox="0 0 120 200"></svg>
+      </svg>
+      <div class="hero-text">
+      <div class="eyebrow">Yusra &amp; Huda's</div>
+      <h1>Madinah <em>Quiz</em></h1>
+      <p class="tagline">How much do you know about the city of the Prophet ﷺ?</p>
       </div>
     </div>
-    <button class="big" id="go">Bismillah, let's play!</button>
+
+    <div class="panel setup">
+      <div>
+        <p class="label">Who's playing?</p>
+        <div class="seg" id="modeSeg">
+          <button data-mode="vs" aria-pressed="true">⚔️ Compete<span>2 players take turns</span></button>
+          <button data-mode="team" aria-pressed="false">🤝 Together<span>1 player or a team</span></button>
+        </div>
+      </div>
+      <div>
+        <p class="label" id="namesLabel">Players' names</p>
+        <div class="names" id="names">
+          <label class="field"><svg class="avatar" id="avA" viewBox="20 8 80 80" aria-hidden="true"></svg>
+            <input id="name1" maxlength="16" placeholder="Yusra" autocomplete="off" aria-label="Player 1 name"></label>
+          <label class="field" id="field2"><svg class="avatar" id="avB" viewBox="20 8 80 80" aria-hidden="true"></svg>
+            <input id="name2" maxlength="16" placeholder="Huda" autocomplete="off" aria-label="Player 2 name"></label>
+        </div>
+      </div>
+      <div>
+        <p class="label">How many questions?</p>
+        <div class="seg" id="lenSeg">
+          <button data-len="10" aria-pressed="true">10<span>Quick</span></button>
+          <button data-len="20" aria-pressed="false">20<span>Medium</span></button>
+          <button data-len="999" aria-pressed="false"><b id="allCount">All</b><span>Champion</span></button>
+        </div>
+      </div>
+      <button class="cta" id="go"><small>Bismillah</small>Start the quiz</button>
+    </div>
   </section>
 
   <!-- ================= Play ================= -->
   <section class="screen" id="play">
-    <div class="bar">
-      <button class="iconbtn" id="home" aria-label="Back to start">🏠</button>
+    <div class="topbar">
+      <button class="icon" id="home" aria-label="Back to the start">←</button>
       <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
-      <span class="count" id="count">1 / 10</span>
-      <button class="iconbtn" id="mute" aria-label="Turn sound effects off">🔔</button>
-      <button class="iconbtn" id="speak" aria-label="Read the question out loud">🔊</button>
+      <span class="count" id="count">1/10</span>
+      <button class="icon" id="mute" aria-label="Turn sound effects off">🔔</button>
+      <button class="icon" id="speak" aria-label="Read the question out loud">🔊</button>
     </div>
-
-    <div class="girls small" id="playGirls"></div>
-    <div class="who" id="who"></div>
-
-    <div class="card">
+    <div class="board" id="board"></div>
+    <div class="panel qcard">
+      <div class="qnum"><span class="label" id="qnum" style="margin:0">Question 1</span><span class="turnpill" id="who"></span></div>
       <p class="q" id="q"></p>
       <div class="answers" id="answers"></div>
-      <div class="fact" id="fact" aria-live="polite">
+      <div class="fact" id="fact" hidden aria-live="polite">
         <div class="res" id="res"></div>
         <p id="factText"></p>
         <p class="src" id="src"></p>
       </div>
-      <div class="next" id="nextRow"><button class="big" id="next">Next ➜</button></div>
+      <button class="cta next" id="next" hidden>Next question →</button>
     </div>
   </section>
 
-  <!-- ================= End ================= -->
+  <!-- ================= Results ================= -->
   <section class="screen" id="end">
-    <div class="result">
-      <div class="stars" id="endStars"></div>
+    <div class="panel trophy" style="margin-top:56px">
+      <div class="medal" id="medal">🏆</div>
       <h2 id="endTitle"></h2>
       <p id="endText"></p>
+      <div class="stars" id="endStars"></div>
+      <div class="scores" id="scores"></div>
     </div>
-    <div class="girls" id="endGirls"></div>
-    <div class="card review" id="reviewCard">
-      <h2>Let's remember these 💡</h2>
-      <ul id="review"></ul>
-    </div>
+    <button class="cta" id="again">Play again</button>
     <div class="row">
-      <button class="big" id="again">Play again</button>
-      <button class="big alt" id="toStart">Change game</button>
+      <button class="ghost" data-open="records">🏆 Records</button>
+      <button class="ghost" data-open="share">Share ↗</button>
+      <button class="ghost" id="toStart">New game</button>
     </div>
+    <details class="panel review" id="reviewBox">
+      <summary>Let's remember these 💡</summary>
+      <ul id="review"></ul>
+    </details>
+  </section>
+
+  <!-- ================= Records ================= -->
+  <section class="screen" id="records">
+    <div class="rec-head">
+      <button class="icon" id="recBack" aria-label="Back">←</button>
+      <h2>Hall of Fame</h2>
+    </div>
+    <div class="panel">
+      <p class="label">Best scores</p>
+      <ol class="rec-list" id="recList"></ol>
+      <p class="empty" id="recEmpty">No records yet. Finish a quiz to get your name here!</p>
+    </div>
+    <p class="note">Records are saved on this device.</p>
+    <button class="ghost danger" id="clearRec">Clear records</button>
   </section>
 </main>
 
+<!-- ================= Share sheet ================= -->
+<dialog id="shareDlg" aria-labelledby="shareTitle">
+  <div class="panel sheet">
+    <h2 id="shareTitle">Share the quiz</h2>
+    <p style="margin:0;color:var(--ink-soft);font-weight:700">Send this link so friends and family can play too.</p>
+    <div class="linkbox"><input id="shareUrl" readonly aria-label="Quiz link"><button id="copyBtn">Copy</button></div>
+    <a class="ghost wa" id="waBtn" target="_blank" rel="noopener">Share on WhatsApp</a>
+    <button class="ghost" id="nativeShare" hidden>More options…</button>
+    <button class="ghost" id="closeShare">Close</button>
+  </div>
+</dialog>
+
 <script>
-/* ===================== Questions =====================
-   a = correct answer, w = wrong answers, fact = shown after answering, src = where it comes from.
-   Answers are shuffled every game. */
 const QUESTIONS = [
   { q:"What is the reward for praying in the Prophet's Mosque (Masjid an-Nabawi)?",
     a:"Better than 1,000 prayers in other mosques", w:["The same as 10 prayers","Better than 100 prayers","The reward of one Hajj"],
@@ -520,131 +670,202 @@ const QUESTIONS = [
     src:"Sahih Muslim" },
 ];
 
-/* ===================== Girls ===================== */
-const GIRLS = [
-  { name:"Yusra", dress:"#8fb07a", trim:"#6f9460", dots:"#eaf3dc", hijab:"#d7e6c4", line:"#a9c290" },
-  { name:"Huda",  dress:"#3f7d5c", trim:"#2c5c42", dots:"#cfe8d6", hijab:"#9cc9a8", line:"#6ea681" },
-];
-function girlHTML(i, extra=""){
-  const g = GIRLS[i];
-  return `<div class="girl ${extra}" data-girl="${i}">
-    <svg viewBox="0 0 120 200" role="img" aria-label="${g.name}" style="--dress:${g.dress};--trim:${g.trim};--dots:${g.dots};--hijab:${g.hijab};--hijab-line:${g.line}">
-      <use href="#girl"/></svg>
-    <div class="tag">${g.name}<b class="score" hidden>0</b></div></div>`;
-}
-// <use> can't reach the arm groups for the cheer animation, so inline the symbol instead.
-const SYMBOL = document.getElementById("girl").innerHTML;
-function drawGirls(el, opts={}){
-  el.innerHTML = girlHTML(0) + girlHTML(1);
-  el.querySelectorAll("svg").forEach(s => s.innerHTML = SYMBOL);
-  if (opts.scores) el.querySelectorAll(".score").forEach(b => b.hidden = false);
-}
-
-/* ===================== State ===================== */
+const SITE = "https://gamecreations123.github.io/";
 const $ = id => document.getElementById(id);
-let mode = "vs", len = 10, deck = [], idx = 0, turn = 0, scores = [0,0], teamScore = 0, missed = [], answered = false;
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
-function pick(groupId, attr, set){
-  $(groupId).addEventListener("click", e => {
-    const b = e.target.closest("[data-"+attr+"]"); if (!b) return;
-    $(groupId).querySelectorAll(".pill").forEach(p => p.setAttribute("aria-pressed", p === b));
-    set(b.dataset[attr]);
+/* ===================== Girls ===================== */
+const LOOKS = [
+  { dress:"#8fb07a", trim:"#6d955d", dots:"#eef6e2", hijab:"#d9e8c6", line:"#a5c08b" },
+  { dress:"#3f7d5c", trim:"#2a5d43", dots:"#d3ecda", hijab:"#a3cdb0", line:"#6ea681" },
+];
+const TPL = $("girlTpl").innerHTML;
+function paint(svg, i){
+  const l = LOOKS[i];
+  svg.style.cssText += `--dress:${l.dress};--trim:${l.trim};--dots:${l.dots};--hijab:${l.hijab};--hijab-line:${l.line}`;
+  svg.innerHTML = TPL;
+  return svg;
+}
+const girlSVG = (i, cls="") => paint(Object.assign(document.createElementNS("http://www.w3.org/2000/svg","svg"), {}), i).outerHTML
+  .replace("<svg", `<svg viewBox="0 0 120 200" class="girl ${cls}" aria-hidden="true"`);
+paint($("heroA"), 0); paint($("heroB"), 1); paint($("avA"), 0); paint($("avB"), 1);
+
+/* ===================== Setup ===================== */
+let mode = "vs", len = 10;
+const last = store.get("mq-names", {});
+$("name1").value = last.a || ""; $("name2").value = last.b || "";
+$("allCount").textContent = "All " + QUESTIONS.length;
+
+function seg(id, key, set){
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    set(b.dataset[key]); sfx("tap");
   });
 }
-pick("modeChoices","mode", v => mode = v);
-pick("lenChoices","len", v => len = +v);
+seg("modeSeg", "mode", v => {
+  mode = v;
+  const team = v === "team";
+  $("names").classList.toggle("team", team);
+  $("field2").hidden = team;
+  $("namesLabel").textContent = team ? "Your name or team name" : "Players' names";
+  $("name1").placeholder = team ? "Team Madinah" : "Yusra";
+});
+seg("lenSeg", "len", v => len = +v);
 
-const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
-function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0,0); }
+const nameOf = (inp) => inp.value.trim().replace(/\s+/g, " ").slice(0, 16) || inp.placeholder;
+
+/* ===================== Game ===================== */
+let deck = [], idx = 0, turn = 0, players = [], missed = [], answered = false;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); }
 
 function startGame(){
+  players = mode === "vs" ? [nameOf($("name1")), nameOf($("name2"))] : [nameOf($("name1"))];
+  if (mode === "vs" && players[0].toLowerCase() === players[1].toLowerCase()) players[1] += " 2";
+  store.set("mq-names", { a: $("name1").value.trim(), b: $("name2").value.trim() });
+  players = players.map(n => ({ name: n, score: 0 }));
   deck = shuffle(QUESTIONS).slice(0, len);
-  idx = 0; turn = Math.random() < .5 ? 0 : 1; scores = [0,0]; teamScore = 0; missed = [];
-  drawGirls($("playGirls"), { scores:true });
+  idx = 0; turn = players.length > 1 && Math.random() < .5 ? 1 : 0; missed = [];
+  $("board").className = "board" + (players.length === 1 ? " team" : "");
+  $("board").innerHTML = players.map((p, i) => `<div class="player" data-p="${i}">${girlSVG(i)}
+    <div class="nm"><small>${players.length > 1 ? "Player " + (i + 1) : "Playing"}</small>${esc(p.name)}</div><div class="pts">0</div></div>`).join("");
   show("play"); renderQ();
 }
 
 function renderQ(){
   answered = false;
   const item = deck[idx];
-  $("count").textContent = `${idx+1} / ${deck.length}`;
+  $("count").textContent = `${idx + 1}/${deck.length}`;
   $("progFill").style.width = (idx / deck.length * 100) + "%";
+  $("qnum").textContent = "Question " + (idx + 1);
   $("q").textContent = item.q;
-  $("fact").classList.remove("on"); $("nextRow").classList.remove("on");
-  const girls = $("playGirls").querySelectorAll(".girl");
-  girls.forEach((g,i) => { g.classList.remove("cheer","sad");
-    g.classList.toggle("turn", mode === "team" || i === turn);
-    g.classList.toggle("dim", mode === "vs" && i !== turn); });
-  $("who").innerHTML = mode === "vs" ? `It's <b>${GIRLS[turn].name}</b>'s turn!` : `<b>Yusra &amp; Huda</b>, answer together!`;
-  const opts = shuffle([item.a, ...item.w]);
-  $("answers").innerHTML = opts.map((o,i) =>
-    `<button class="ans" data-ok="${o === item.a}"><span class="let">${"ABCDE"[i]}</span><span>${o}</span></button>`).join("");
-  updateScores();
-}
-
-function updateScores(){
-  $("playGirls").querySelectorAll(".score").forEach((b,i) => b.textContent = mode === "vs" ? scores[i] : teamScore);
+  $("fact").hidden = true; $("next").hidden = true;
+  $("board").querySelectorAll(".player").forEach((el, i) => {
+    el.classList.toggle("turn", players.length === 1 || i === turn);
+    el.classList.toggle("wait", players.length > 1 && i !== turn);
+    el.querySelector(".girl").classList.remove("cheer");
+  });
+  $("who").textContent = players.length > 1 ? `${players[turn].name}'s turn` : `Go, ${players[0].name}!`;
+  $("answers").innerHTML = shuffle([item.a, ...item.w]).map((o, i) =>
+    `<button class="ans" data-ok="${o === item.a}"><span class="let">${"ABCDE"[i]}</span><span>${esc(o)}</span></button>`).join("");
 }
 
 $("answers").addEventListener("click", e => {
   const b = e.target.closest(".ans"); if (!b || answered) return;
   answered = true;
-  const ok = b.dataset.ok === "true", item = deck[idx];
+  const ok = b.dataset.ok === "true", item = deck[idx], p = players[turn];
   $("answers").querySelectorAll(".ans").forEach(x => {
     x.disabled = true;
-    if (x.dataset.ok === "true") x.classList.add("right");
-    else if (x !== b) x.classList.add("fade");
+    if (x.dataset.ok === "true") x.classList.add("right"); else if (x !== b) x.classList.add("fade");
   });
-  if (!ok) b.classList.add("wrong");
-  const actors = mode === "vs" ? [turn] : [0,1];
-  const girls = $("playGirls").querySelectorAll(".girl");
-  actors.forEach(i => girls[i].classList.add(ok ? "cheer" : "sad"));
-  if (ok) { mode === "vs" ? scores[turn]++ : teamScore++; burst(18); sfx("right"); }
-  else { missed.push(item); sfx("wrong"); }
-  updateScores();
-  const name = mode === "vs" ? GIRLS[turn].name : "Yusra & Huda";
+  const card = $("board").querySelector(`[data-p="${turn}"]`);
+  if (ok){
+    p.score++; card.querySelector(".pts").textContent = p.score;
+    card.classList.remove("bump"); void card.offsetWidth; card.classList.add("bump");
+    card.querySelector(".girl").classList.add("cheer");
+    burst(18); sfx("right");
+  } else { b.classList.add("wrong"); missed.push(item); sfx("wrong"); }
   $("res").className = "res " + (ok ? "good" : "bad");
-  $("res").textContent = ok ? `MashaAllah, ${name}! ⭐` : `Good try! The answer is: ${item.a}`;
+  $("res").textContent = ok ? `MashaAllah, ${p.name}! ⭐` : `Good try! The answer is: ${item.a}`;
   $("factText").textContent = item.fact;
   $("src").textContent = "Source: " + item.src;
-  $("fact").classList.add("on"); $("nextRow").classList.add("on");
-  $("next").textContent = idx + 1 < deck.length ? "Next ➜" : "See results 🏁";
-  $("next").focus({ preventScroll:true });
-  $("nextRow").scrollIntoView({ behavior:"smooth", block:"nearest" });
+  $("fact").hidden = false; $("next").hidden = false;
+  $("next").textContent = idx + 1 < deck.length ? "Next question →" : "See the results 🏁";
+  $("next").focus({ preventScroll: true });
+  $("next").scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
 $("next").addEventListener("click", () => {
   hush(); sfx("tap");
   idx++;
-  if (mode === "vs") turn = 1 - turn;
+  if (players.length > 1) turn = 1 - turn;
   if (idx < deck.length) renderQ(); else finish();
 });
 
+/* ===================== Results & records ===================== */
+const rankCmp = (a, b) => b.pct - a.pct || b.score - a.score || a.t - b.t;
+function saveRecords(entries){
+  const all = store.get("mq-records", []).concat(entries).sort(rankCmp).slice(0, 50);
+  store.set("mq-records", all);
+  return entries.map(e => all.findIndex(r => r.t === e.t && r.name === e.name));
+}
+
 function finish(){
   $("progFill").style.width = "100%";
-  drawGirls($("endGirls"), { scores:true });
-  const girls = $("endGirls").querySelectorAll(".girl");
-  let title, text, pct;
-  if (mode === "vs"){
-    girls.forEach((g,i) => g.querySelector(".score").textContent = scores[i]);
-    const [y,h] = scores;
-    if (y === h){ title = "It's a tie! 🤝"; text = `You both got ${y} stars. MashaAllah, you're both winners!`; girls.forEach(g => g.classList.add("cheer")); }
-    else { const w = y > h ? 0 : 1; title = `${GIRLS[w].name} wins! 🏆`; text = `Yusra: ${y} ⭐ · Huda: ${h} ⭐ — well done, both of you!`;
-      girls[w].classList.add("cheer"); }
-    pct = (y + h) / deck.length;
+  const total = deck.length, t = Date.now();
+  const entries = players.map(p => ({ name: p.name, score: p.score, total, pct: Math.round(p.score / total * 100), t, mode }));
+  const ranks = saveRecords(entries);
+  const best = Math.max(...players.map(p => p.score));
+  const winners = players.filter(p => p.score === best);
+  let title, text;
+  if (players.length > 1){
+    if (winners.length > 1){ title = "It's a tie!"; text = "MashaAllah, you're both winners!"; $("medal").textContent = "🤝"; }
+    else { title = `${winners[0].name} wins!`; text = "Well done to both of you!"; $("medal").textContent = "🏆"; }
   } else {
-    girls.forEach(g => { g.querySelector(".score").textContent = teamScore; g.classList.add("cheer"); });
-    title = teamScore === deck.length ? "Perfect score! 🏆" : "MashaAllah, team! 🤝";
-    text = `You got ${teamScore} out of ${deck.length} right together.`;
-    pct = teamScore / deck.length;
+    title = best === total ? "Perfect score!" : best / total >= .6 ? "MashaAllah!" : "Good effort!";
+    text = `${players[0].name}, you got ${best} out of ${total} right.`; $("medal").textContent = best === total ? "🏆" : "⭐";
   }
+  const pct = players.reduce((s, p) => s + p.score, 0) / (total * players.length);
   const stars = pct >= .9 ? 3 : pct >= .6 ? 2 : 1;
   $("endStars").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
   $("endTitle").textContent = title; $("endText").textContent = text;
-  $("reviewCard").hidden = !missed.length;
-  $("review").innerHTML = missed.map(m => `<li>${m.q}<br><b>${m.a}</b></li>`).join("");
-  show("end"); burst(80); sfx("win");
+  $("scores").innerHTML = players.map((p, i) => {
+    const r = ranks[i], badge = r === 0 ? `<span class="badge">New #1 record!</span>` : r > 0 && r < 10 ? `<span class="badge">Top 10 · #${r + 1}</span>` : "";
+    return `<div class="score-row">${girlSVG(i, p.score === best ? "cheer" : "")}<div class="nm">${esc(p.name)}${badge}</div><div class="sc">${p.score}/${total}</div></div>`;
+  }).join("");
+  $("reviewBox").hidden = !missed.length; $("reviewBox").open = false;
+  $("review").innerHTML = missed.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join("");
+  show("end"); burst(90); sfx("win");
 }
+
+const MEDALS = ["🥇", "🥈", "🥉"];
+function renderRecords(){
+  const recs = store.get("mq-records", []).slice(0, 10);
+  $("recEmpty").hidden = recs.length > 0;
+  $("recList").innerHTML = recs.map((r, i) => `<li class="${i === 0 ? "top1" : ""}">
+    <span class="rk">${MEDALS[i] || i + 1}</span>
+    <span class="who"><b>${esc(r.name)}</b><span>${new Date(r.t).toLocaleDateString()} · ${r.total} questions</span></span>
+    <span class="pct">${r.pct}%<small>${r.score}/${r.total}</small></span></li>`).join("");
+}
+let backTo = "start", clearArmed = false;
+function openRecords(){
+  backTo = document.querySelector(".screen.on").id;
+  clearArmed = false; $("clearRec").textContent = "Clear records";
+  renderRecords(); show("records");
+}
+$("recBack").addEventListener("click", () => show(backTo === "records" ? "start" : backTo));
+$("clearRec").addEventListener("click", () => {
+  // two taps instead of confirm(), which some embedded viewers block
+  if (!clearArmed){ clearArmed = true; $("clearRec").textContent = "Tap again to delete all records"; return; }
+  store.set("mq-records", []); clearArmed = false; $("clearRec").textContent = "Clear records"; renderRecords(); toast("Records cleared");
+});
+
+/* ===================== Share ===================== */
+const SHARE_TEXT = "Play Yusra & Huda's Madinah Quiz! 🌴🕌";
+$("shareUrl").value = SITE;
+$("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT + " " + SITE);
+$("nativeShare").hidden = !navigator.share;
+function openShare(){ try { $("shareDlg").showModal(); } catch(e){ $("shareDlg").setAttribute("open", ""); } }
+$("closeShare").addEventListener("click", () => $("shareDlg").close());
+$("shareDlg").addEventListener("click", e => { if (e.target === $("shareDlg")) $("shareDlg").close(); });
+$("copyBtn").addEventListener("click", () => {
+  const done = () => { $("copyBtn").textContent = "Copied ✓"; };
+  const fallback = () => { $("shareUrl").select(); try { document.execCommand("copy"); done(); } catch(e){ toast("Select the link and copy it"); } };
+  try { navigator.clipboard.writeText(SITE).then(done, fallback); } catch(e){ fallback(); }
+});
+$("nativeShare").addEventListener("click", () => { navigator.share({ title: "Yusra & Huda's Madinah Quiz", text: SHARE_TEXT, url: SITE }).catch(() => {}); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  sfx("tap"); b.dataset.open === "share" ? openShare() : openRecords();
+});
+
+let toastTimer;
+function toast(msg){ $("toast").textContent = msg; $("toast").classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 1800); }
 
 /* ===================== Read aloud ===================== */
 const SPEECH = (() => { try { return window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null; } catch(e){ return null; } })();
@@ -659,14 +880,14 @@ function say(text){
 }
 $("speak").addEventListener("click", () => {
   const item = deck[idx];
-  const opts = [...$("answers").querySelectorAll(".ans span:last-child")].map((s,i) => `${"ABCDE"[i]}: ${s.textContent}`);
+  const opts = [...$("answers").querySelectorAll(".ans span:last-child")].map((s, i) => `${"ABCDE"[i]}: ${s.textContent}`);
   const text = answered ? $("res").textContent + ". " + item.fact : item.q + " " + opts.join(". ");
-  if (!say(text)) { sfx("wrong"); $("speak").title = "Reading out loud isn't available on this device"; }
+  if (!say(text)) toast("Reading out loud isn't available here");
 });
 
 /* ===================== Sound effects (made in the browser, no files) ===================== */
 let AC = null, soundOn = true;
-function tone(freq, start, dur, type="sine", vol=.18){
+function tone(freq, start, dur, type = "sine", vol = .18){
   const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + start;
   o.type = type; o.frequency.setValueAtTime(freq, t);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02);
@@ -681,7 +902,7 @@ function sfx(kind){
     if (kind === "tap")   tone(660, 0, .08, "triangle", .12);
     if (kind === "right") { tone(523, 0, .14, "triangle"); tone(659, .1, .14, "triangle"); tone(784, .2, .28, "triangle"); }
     if (kind === "wrong") { tone(300, 0, .18, "sine", .15); tone(220, .15, .3, "sine", .15); }
-    if (kind === "win")   [523,659,784,1047,784,1047].forEach((f,i) => tone(f, i*.13, i === 5 ? .5 : .16, "triangle", .16));
+    if (kind === "win")   [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .13, i === 5 ? .5 : .16, "triangle", .16));
   } catch(e){}
 }
 $("mute").addEventListener("click", () => {
@@ -694,13 +915,13 @@ $("mute").addEventListener("click", () => {
 /* ===================== Confetti ===================== */
 function burst(n){
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const box = $("confetti"), colors = ["#3f7d5c","#8fb07a","#e1a93b","#d7e6c4","#c9aa72"];
-  for (let i=0;i<n;i++){
+  const box = $("confetti"), colors = ["#3f7d5c", "#8fb07a", "#d6a13a", "#f2d68f", "#c9a266"];
+  for (let i = 0; i < n; i++){
     const c = document.createElement("i");
-    c.style.left = Math.random()*100 + "vw";
+    c.style.left = Math.random() * 100 + "vw";
     c.style.background = colors[i % colors.length];
-    c.style.animationDuration = 1.6 + Math.random()*1.6 + "s";
-    c.style.animationDelay = Math.random()*.4 + "s";
+    c.style.animationDuration = 1.6 + Math.random() * 1.6 + "s";
+    c.style.animationDelay = Math.random() * .4 + "s";
     box.appendChild(c); setTimeout(() => c.remove(), 3800);
   }
 }
@@ -708,10 +929,8 @@ function burst(n){
 /* ===================== Navigation ===================== */
 $("go").addEventListener("click", () => { sfx("tap"); startGame(); });
 $("again").addEventListener("click", () => { sfx("tap"); startGame(); });
-$("toStart").addEventListener("click", () => show("start"));
+$("toStart").addEventListener("click", () => { sfx("tap"); show("start"); });
 $("home").addEventListener("click", () => { hush(); sfx("tap"); show("start"); });
-drawGirls($("startGirls"));
-$("allCount").textContent = QUESTIONS.length + " questions";
 </script>
 </body>
 </html>
