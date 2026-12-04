@@ -210,11 +210,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
       <!-- arms (rotate from shoulders when cheering) -->
       <g class="arm arm-l" style="transform-origin:44px 88px">
         <path d="M44 86 Q30 104 30 130" style="stroke:var(--trim)" stroke-width="13" fill="none" stroke-linecap="round"/>
-        <circle cx="30" cy="136" r="6.5" fill="#f1cfae"/>
+        <circle cx="30" cy="136" r="6.5" fill="#c98f5f"/>
       </g>
       <g class="arm arm-r" style="transform-origin:76px 88px">
         <path d="M76 86 Q90 104 90 130" style="stroke:var(--trim)" stroke-width="13" fill="none" stroke-linecap="round"/>
-        <circle cx="90" cy="136" r="6.5" fill="#f1cfae"/>
+        <circle cx="90" cy="136" r="6.5" fill="#c98f5f"/>
       </g>
       <!-- hijab -->
       <path d="M60 12 C32 12 26 40 30 62 C33 82 44 96 60 98 C76 96 87 82 90 62 C94 40 88 12 60 12Z" style="fill:var(--hijab)"/>
@@ -222,8 +222,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
       <path d="M38 34 Q60 18 82 34" style="stroke:var(--hijab-line)" stroke-width="2.5" fill="none" opacity=".6"/>
       <path d="M40 78 Q60 92 80 78" style="stroke:var(--hijab-line)" stroke-width="2.5" fill="none" opacity=".5"/>
       <!-- face (faceless style, like the main game's illustrations) -->
-      <ellipse cx="60" cy="52" rx="18" ry="21" fill="#f3d4b4"/>
-      <ellipse cx="60" cy="52" rx="18" ry="21" fill="none" stroke="#e3bd98" stroke-width="1.5"/>
+      <ellipse cx="60" cy="52" rx="18" ry="21" fill="#d29a6a"/>
+      <ellipse cx="60" cy="52" rx="18" ry="21" fill="none" stroke="#b97f52" stroke-width="1.5"/>
     </symbol>
   </defs>
 </svg>
@@ -251,7 +251,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
       <h2 style="margin-top:16px">How many questions?</h2>
       <div class="choices" id="lenChoices">
         <button class="pill" data-len="10" aria-pressed="true">⭐ Quick round<span>10 questions</span></button>
-        <button class="pill" data-len="25" aria-pressed="false">🌟 All of them<span>25 questions</span></button>
+        <button class="pill" data-len="999" aria-pressed="false">🌟 All of them<span id="allCount">all questions</span></button>
       </div>
     </div>
     <button class="big" id="go">Bismillah, let's play!</button>
@@ -406,6 +406,118 @@ const QUESTIONS = [
     a:"Abu Bakr and Umar", w:["Uthman and Ali","Hamzah and Bilal","Abu Bakr and Uthman"],
     fact:"Abu Bakr as-Siddiq and Umar ibn al-Khattab, the first two khalifahs, are buried right beside him ﷺ.",
     src:"Sahih al-Bukhari" },
+  { q:"What was the name of the Prophet's ﷺ camel?",
+    a:"Al-Qaswa'", w:["Al-Buraq","Duldul","Ya'fur"],
+    fact:"Al-Qaswa' carried the Prophet ﷺ on the Hijrah to Madinah. Al-Buraq was the animal of the Night Journey, Duldul was his mule and Ya'fur his donkey.",
+    src:"Sahih al-Bukhari and books of Seerah" },
+  { q:"How did the Prophet ﷺ travel on the Hijrah from Makkah to Madinah?",
+    a:"On a camel", w:["By airplane","By bus","By Uber"],
+    fact:"There were no cars or planes! He ﷺ rode a camel through the desert with Abu Bakr, and the journey took about two weeks.",
+    src:"Sahih al-Bukhari" },
+  { q:"Was the Prophet's ﷺ camel a gift?",
+    a:"No, he paid for it", w:["Yes, it was a gift"],
+    fact:"Abu Bakr offered him the camel as a gift, but the Prophet ﷺ said he would only take it if he paid its price.",
+    src:"Sahih al-Bukhari" },
+  { q:"What do people say happened to Al-Qaswa' after the Prophet ﷺ passed away?",
+    a:"She was so sad she stopped eating and drinking", w:["She ran away to Makkah","She was given to a king","She went to live on Mount Uhud"],
+    fact:"This is a story people often tell to show how much she loved the Prophet ﷺ. It does not come from a sahih hadith, so we can't be sure it happened.",
+    src:"A popular story, not from a sahih hadith" },
+  { q:"On the Hijrah, where did the Prophet's ﷺ camel stop in Madinah?",
+    a:"Where the Prophet's Mosque was built", w:["Mount Uhud","Al Baik","Masjid Bilal"],
+    fact:"The camel knelt on land that belonged to two orphan boys. The Prophet ﷺ bought the land and built his masjid there.",
+    src:"Sahih al-Bukhari" },
+  { q:"In which masjid was the Qibla changed?",
+    a:"Masjid al-Qiblatayn", w:["Masjid Quba","Masjid al-Ghamamah","Masjid al-Jumu'ah"],
+    fact:"Qiblatayn means \"two Qiblas\". The people praying there turned around in the middle of the prayer when the news came!",
+    src:"Books on the history of Madinah" },
+  { q:"Which direction did the Muslims face before the Qibla was changed?",
+    a:"Masjid al-Aqsa in Jerusalem", w:["The Ka'bah in Makkah","Mount Uhud","Masjid Quba"],
+    fact:"After the Hijrah, the Muslims prayed toward Jerusalem for about 16 or 17 months.",
+    src:"Sahih al-Bukhari" },
+  { q:"Who changed the direction of the Qibla?",
+    a:"Allah, in the Qur'an", w:["Angel Jibril","Abu Bakr","Umar ibn al-Khattab"],
+    fact:"Allah revealed: \"So turn your face toward Al-Masjid Al-Haram.\"",
+    src:"Qur'an 2:144" },
+  { q:"Which direction is the Qibla after it was changed?",
+    a:"The Ka'bah in Makkah", w:["Masjid al-Aqsa in Jerusalem","Mount Uhud","Masjid an-Nabawi"],
+    fact:"Muslims all over the world face the Ka'bah in Makkah when they pray.",
+    src:"Qur'an 2:144" },
+  { q:"What was the Prophet's ﷺ favorite color?",
+    a:"Green", w:["Red","Yellow","Blue"],
+    fact:"A narration says green was the color he ﷺ loved most, and he was seen wearing two green garments. He also said white clothes are among the best clothes.",
+    src:"Sunan Abi Dawud and at-Tirmidhi (green garments); at-Tabarani (green as his favorite)" },
+  { q:"Who was the Prophet's ﷺ best companion?",
+    a:"Abu Bakr as-Siddiq", w:["Umar ibn al-Khattab","Uthman ibn Affan","Bilal ibn Rabah"],
+    fact:"Abu Bakr was with the Prophet ﷺ in the cave on the Hijrah. The Prophet ﷺ said that if he were to take a closest friend, it would be Abu Bakr.",
+    src:"Sahih al-Bukhari" },
+  { q:"What is a hadith?",
+    a:"What the Prophet ﷺ said, did or approved", w:["A chapter of the Qur'an","A kind of prayer","A masjid in Madinah"],
+    fact:"Hadiths teach us the Sunnah, the way of the Prophet ﷺ. Sahih al-Bukhari and Sahih Muslim are the most famous books of hadith.",
+    src:"Books of hadith sciences" },
+  { q:"What did the Prophet ﷺ tell us to hold on to?",
+    a:"My Sunnah", w:["My camel","My masjid","The bus"],
+    fact:"He ﷺ said: \"Hold on to my Sunnah and the Sunnah of the rightly guided khalifahs after me.\"",
+    src:"Sunan Abi Dawud and at-Tirmidhi (sahih)" },
+  { q:"In his Farewell Sermon, shortly before he passed away, what did the Prophet ﷺ tell the men?",
+    a:"Take good care of the women", w:["Collect lots of gold","Build bigger houses","Travel the world"],
+    fact:"He ﷺ said: \"Fear Allah concerning women.\" He taught everyone to treat women kindly.",
+    src:"Sahih Muslim" },
+  { q:"What does the name Muhammad mean?",
+    a:"Praiseworthy", w:["Ease","Guidance","Full moon","Elevated"],
+    fact:"Muhammad means the one who is praised again and again. Fun fact: Yusra means \"ease\" and Huda means \"guidance\"!",
+    src:"Arabic dictionaries" },
+  { q:"Who is the last and final Prophet?",
+    a:"Muhammad ﷺ", w:["Isa","Musa","Ibrahim"],
+    fact:"Allah calls him \"the Seal of the Prophets\". No prophet will come after him.",
+    src:"Qur'an 33:40" },
+  { q:"In the Cave of Hira, what did Angel Jibril tell Prophet Muhammad ﷺ to do?",
+    a:"Read (Iqra')", w:["Write","Climb Mount Uhud","Pray Isha"],
+    fact:"Jibril said \"Iqra'!\", which means \"Read!\". These were the first words of the Qur'an to be revealed.",
+    src:"Sahih al-Bukhari; Qur'an 96:1" },
+  { q:"What gift did Allah give the Muslims on the Night Journey (Al-Isra' wal-Mi'raj)?",
+    a:"The five daily prayers", w:["The Qur'an all at once","Zamzam water","The month of Ramadan"],
+    fact:"Allah first gave 50 prayers a day. The Prophet ﷺ asked again and again for fewer, until there were 5, with the reward of 50!",
+    src:"Sahih al-Bukhari and Sahih Muslim" },
+  { q:"Is the well of Zamzam in Madinah?",
+    a:"No, it is in Makkah", w:["Yes, it is in Madinah"],
+    fact:"Zamzam is in Makkah, right next to the Ka'bah. Allah made it flow for Hajar and her baby Isma'il.",
+    src:"Sahih al-Bukhari" },
+  { q:"Which trees is Madinah famous for?",
+    a:"Date palms", w:["Apple trees","Pine trees","Olive trees"],
+    fact:"Madinah is full of date palm farms. The people of Madinah have grown dates for hundreds of years.",
+    src:"Books on the history of Madinah" },
+  { q:"Which famous dates come from Madinah?",
+    a:"Ajwah", w:["Medjool","Deglet Nour","Zahidi"],
+    fact:"The Prophet ﷺ said: \"Whoever eats seven Ajwah dates in the morning, no poison or magic will harm him that day.\"",
+    src:"Sahih al-Bukhari and Sahih Muslim" },
+  { q:"What are the 2 holiest cities in Islam?",
+    a:"Makkah and Madinah", w:["Makkah and Ta'if","Madinah and Cairo","Jeddah and Riyadh"],
+    fact:"Makkah has the Ka'bah and Madinah has the Prophet's Mosque. Masjid al-Aqsa in Jerusalem is the third holiest masjid.",
+    src:"Sahih al-Bukhari" },
+  { q:"Which 2 cities will the Dajjal not be able to enter?",
+    a:"Makkah and Madinah", w:["Cairo and Baghdad","Ta'if and Jeddah","Makkah and Ta'if"],
+    fact:"The Prophet ﷺ said angels guard the roads into Makkah and Madinah, so the Dajjal cannot enter them.",
+    src:"Sahih al-Bukhari" },
+  { q:"Which tribe was Prophet Muhammad ﷺ from?",
+    a:"Quraysh", w:["Aws","Khazraj","Thaqif"],
+    fact:"He ﷺ was from Banu Hashim, a family of the tribe of Quraysh in Makkah. The Aws and Khazraj were the tribes of Madinah who welcomed him.",
+    src:"Sahih Muslim" },
+  { q:"What did Prophet Muhammad ﷺ ask Allah to give Madinah?",
+    a:"Twice the blessings of Makkah", w:["Lots of gold","Tall mountains","Snow in winter"],
+    fact:"He ﷺ said: \"O Allah! Bestow on Madinah twice the blessings You bestowed on Makkah.\"",
+    src:"Sahih al-Bukhari 1885" },
+  { q:"What were the Prophet's ﷺ last words?",
+    a:"\"O Allah, with the highest companions\"", w:["\"Goodbye, my companions\"","\"Build a bigger masjid\"","\"Pray at Masjid Quba\""],
+    fact:"Aisha said his last words were: \"O Allah, (with) the highest companions\" (Ar-Rafiq al-A'la).",
+    src:"Sahih al-Bukhari 4463 and Sahih Muslim 2444" },
+  { q:"Where did the Prophet ﷺ give his Farewell Sermon (Khutbat al-Wada')?",
+    a:"At Mount Arafat, during Hajj", w:["At Mount Uhud","In Masjid Quba","In Masjid an-Nabawi"],
+    fact:"He ﷺ gave it on the Day of Arafah during his only Hajj, in front of a huge crowd of Muslims.",
+    src:"Sahih Muslim" },
+  { q:"In which month did the Prophet ﷺ give his Farewell Sermon?",
+    a:"Dhul-Hijjah", w:["Ramadan","Muharram","Rajab"],
+    fact:"It was in Dhul-Hijjah, the month of Hajj, in the 10th year after the Hijrah. He ﷺ passed away about three months later.",
+    src:"Sahih Muslim" },
 ];
 
 /* ===================== Girls ===================== */
@@ -466,7 +578,7 @@ function renderQ(){
   $("who").innerHTML = mode === "vs" ? `It's <b>${GIRLS[turn].name}</b>'s turn!` : `<b>Yusra &amp; Huda</b>, answer together!`;
   const opts = shuffle([item.a, ...item.w]);
   $("answers").innerHTML = opts.map((o,i) =>
-    `<button class="ans" data-ok="${o === item.a}"><span class="let">${"ABCD"[i]}</span><span>${o}</span></button>`).join("");
+    `<button class="ans" data-ok="${o === item.a}"><span class="let">${"ABCDE"[i]}</span><span>${o}</span></button>`).join("");
   updateScores();
 }
 
@@ -547,7 +659,7 @@ function say(text){
 }
 $("speak").addEventListener("click", () => {
   const item = deck[idx];
-  const opts = [...$("answers").querySelectorAll(".ans span:last-child")].map((s,i) => `${"ABCD"[i]}: ${s.textContent}`);
+  const opts = [...$("answers").querySelectorAll(".ans span:last-child")].map((s,i) => `${"ABCDE"[i]}: ${s.textContent}`);
   const text = answered ? $("res").textContent + ". " + item.fact : item.q + " " + opts.join(". ");
   if (!say(text)) { sfx("wrong"); $("speak").title = "Reading out loud isn't available on this device"; }
 });
@@ -599,6 +711,7 @@ $("again").addEventListener("click", () => { sfx("tap"); startGame(); });
 $("toStart").addEventListener("click", () => show("start"));
 $("home").addEventListener("click", () => { hush(); sfx("tap"); show("start"); });
 drawGirls($("startGirls"));
+$("allCount").textContent = QUESTIONS.length + " questions";
 </script>
 </body>
 </html>
