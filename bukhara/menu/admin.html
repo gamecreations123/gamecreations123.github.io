@@ -163,6 +163,15 @@
       <h2>Branch settings</h2>
       <p class="muted">Closing time earlier than opening time means the branch closes after midnight.</p>
       <div id="settingsBody"></div>
+      <form class="branch-form" id="pwForm">
+        <h3>Your password</h3>
+        <label class="field" for="newPw">New password (at least 10 characters)</label>
+        <input class="input" id="newPw" type="password" autocomplete="new-password" minlength="10" required>
+        <label class="field" for="newPw2">Repeat it</label>
+        <input class="input" id="newPw2" type="password" autocomplete="new-password" minlength="10" required>
+        <p class="error" id="pwError" role="alert"></p>
+        <button class="btn btn-red" type="submit">Change password</button>
+      </form>
     </section>
   </div>
 </main>

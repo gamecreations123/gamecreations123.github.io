@@ -77,7 +77,7 @@ Scan one with a phone before printing them all.
 - **Live orders:** new orders appear by themselves, glow and show a "new" count. Tap **Turn on sound alerts** once when you open the panel (browsers only allow sound after a tap). Each order has one big button for the next step: *Start preparing → Mark ready → Complete*. The customer sees each change at once. *Cancel* asks first. Filter by branch or status.
 - **Menu:** change a price and tap **Save**. Untick **Available** when a dish sells out: it disappears from the menu immediately; tick it again to bring it back. **Photo** uploads a picture (JPG/PNG/WebP under 2 MB). ↑ ↓ change the order of categories. "Add dish" at the bottom of each category. A dish with an empty price shows "Price to confirm" and cannot be ordered.
 - **Statistics:** orders and money today and over the last 7 days, money per branch, best sellers, busiest hours. Cancelled orders are not counted.
-- **Settings:** each branch's address, phone and opening hours (a closing time earlier than the opening time means after midnight). Untick **Taking online orders** to pause a branch (busy night, kitchen problem). Outside opening hours the menu can still be browsed but orders are refused.
+- **Settings:** change your password at the bottom. Each branch's address, phone and opening hours (a closing time earlier than the opening time means after midnight). Untick **Taking online orders** to pause a branch (busy night, kitchen problem). Outside opening hours the menu can still be browsed but orders are refused.
 
 ---
 

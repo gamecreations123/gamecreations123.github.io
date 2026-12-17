@@ -329,5 +329,15 @@ $('#settingsBody').addEventListener('submit', async e => {
   toast(`${data.name} saved.`);
 });
 
+$('#pwForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = $('#newPw').value, b = $('#newPw2').value;
+  $('#pwError').textContent = a.length < 10 ? 'Use at least 10 characters.' : a !== b ? 'The two passwords are different.' : '';
+  if ($('#pwError').textContent) return;
+  const { error } = await db.auth.updateUser({ password: a });
+  if (error) { $('#pwError').textContent = 'Not changed: ' + error.message; return; }
+  e.target.reset(); toast('Password changed. Use the new one next time you sign in.');
+});
+
 db.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') showLogin(); });
 boot();
