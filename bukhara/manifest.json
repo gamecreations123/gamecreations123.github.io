@@ -3,10 +3,7 @@
   "short_name": "Bukhara",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fbf5ec",
-  "theme_color": "#7a1f12",
-  "icons": [
-    { "src": "icon.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
-  ]
+  "background_color": "#111010",
+  "theme_color": "#111010",
+  "icons": [{ "src": "logo.jpg", "sizes": "512x512", "type": "image/jpeg" }]
 }
