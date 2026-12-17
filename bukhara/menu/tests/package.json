@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Local test tools for the Bukhara QR menu (not deployed)",
+  "type": "module",
+  "dependencies": { "pg": "^8.13.0", "ws": "^8.18.0" }
+}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bukhara Menu — Scan. Choose. Order.</title>
+<meta name="description" content="Order from Bukhara Brick Oven Pizza · Fry & Grill at your table or for pick-up. San Juan, Curepe, Arima and Broadway Arima.">
+<meta name="theme-color" content="#0f0e0e">
+<meta property="og:title" content="Bukhara Menu — Scan. Choose. Order.">
+<meta property="og:description" content="Brick oven pizzas, burgers, hoagies, gyros and Trini breakfast. Order from your table.">
+<meta property="og:image" content="https://gamecreations123.github.io/bukhara/og.jpg">
+<link rel="icon" href="../logo.jpg">
+<link rel="apple-touch-icon" href="../logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .hero { text-align: center; padding: 30px 0 8px; }
+  .hero img { width: 132px; height: 132px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid var(--gold); object-fit: cover; }
+  .hero h1 { font-size: clamp(2.6rem, 12vw, 4.2rem); }
+  .hero h1 span { color: var(--red); }
+  .hero p { margin: 6px 0 0; color: var(--muted); }
+  .section-title { font-size: 1.9rem; margin: 28px 0 12px; }
+  .branches { display: grid; gap: 12px; }
+  @media (min-width: 700px) { .branches { grid-template-columns: 1fr 1fr; } }
+  .branch { display: block; width: 100%; text-align: left; padding: 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--coal); cursor: pointer; color: inherit; }
+  .branch:hover { border-color: var(--gold); }
+  .branch .bname { display: block; font-family: var(--display); text-transform: uppercase; color: var(--red); font-size: 2rem; line-height: 1.05; }
+  .branch .addr { display: block; margin: 2px 0 8px; color: var(--muted); }
+  .branch .go { display: block; margin-top: 10px; font-family: var(--cond); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .track-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 12px 16px; border: 1px solid var(--gold); border-radius: 14px; background: rgba(247, 183, 51, .08); }
+
+  .menu-head { display: flex; align-items: center; gap: 12px; padding: 16px 0 6px; }
+  .menu-head h2 { color: var(--red); font-size: 2.3rem; }
+  .menu-head .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .pill { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); font-family: var(--cond); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; }
+  .notice { margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: rgba(255, 106, 94, .1); border: 1px solid rgba(255, 106, 94, .4); }
+  .tools { position: sticky; top: 60px; z-index: 20; padding: 10px 0; background: var(--black); }
+  .search { min-height: 48px; border-radius: 999px; padding: 10px 18px; }
+  .cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { flex: none; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--line); background: transparent; cursor: pointer;
+    font-family: var(--cond); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .cat[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+  .cat-title { font-size: 2rem; color: var(--gold); margin: 22px 0 4px; }
+  .cat-note { margin: 0 0 6px; color: var(--muted); }
+  .dishes { display: grid; gap: 12px; margin-top: 10px; }
+  @media (min-width: 700px) { .dishes { grid-template-columns: 1fr 1fr; } }
+  .dish { display: flex; gap: 12px; padding: 12px; border-radius: var(--radius); background: var(--coal); border: 1px solid var(--line); }
+  .dish img { width: 104px; height: 104px; border-radius: 12px; object-fit: cover; flex: none; background: var(--coal2); }
+  .dish .info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .dish h4 { margin: 0; color: var(--white); text-transform: uppercase; font-family: var(--cond); font-weight: 700; font-size: 1.25rem; letter-spacing: .04em; }
+  .dish p { margin: 2px 0 8px; color: var(--muted); font-size: .95rem; }
+  .dish .row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .price { font-family: var(--display); font-size: 1.5rem; color: var(--gold); }
+  .price.tbc { font-family: var(--cond); font-weight: 700; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .add { min-height: 44px; padding: 6px 18px; border-radius: 999px; border: 2px solid var(--red); background: var(--red); color: #fff; cursor: pointer;
+    font-family: var(--cond); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .stepper { display: inline-flex; align-items: center; gap: 10px; }
+  .stepper output { min-width: 22px; text-align: center; font-weight: 700; color: var(--white); }
+  .empty { color: var(--muted); padding: 20px 0; }
+  .spacer { height: 110px; }
+
+  .cartbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(15, 14, 14, .96); border-top: 1px solid var(--line); }
+  .cartbar .btn { width: 100%; max-width: 560px; margin: 0 auto; display: flex; justify-content: space-between; }
+  .lines { list-style: none; margin: 8px 0 0; padding: 0; }
+  .lines li { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .lines .nm { flex: 1 1 100%; font-family: var(--cond); font-weight: 700; font-size: 1.15rem; letter-spacing: .04em; text-transform: uppercase; color: var(--white); }
+  .lines .lt { margin-left: auto; font-family: var(--display); font-size: 1.35rem; color: var(--gold); }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 4px; font-family: var(--display); font-size: 2rem; color: var(--white); }
+  .total b { font-weight: 400; color: var(--gold); }
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .types label { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; color: var(--cream);
+    font-family: var(--cond); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .types label:has(input:checked) { border-color: var(--red); background: rgba(230, 58, 46, .15); }
+  fieldset { border: 0; padding: 0; margin: 14px 0 0; }
+  legend { font-family: var(--cond); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .95rem; color: var(--gold); }
+  .pay { margin: 12px 0 14px; color: var(--muted); font-size: .95rem; }
+  .actions { display: grid; gap: 10px; }
+
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0; margin: 22px 0; }
+  .steps li { text-align: center; padding: 14px 6px; border-radius: 14px; border: 2px solid var(--line); color: var(--muted);
+    font-family: var(--cond); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .steps li.done { border-color: rgba(74, 222, 128, .5); color: var(--green); }
+  .steps li.now { border-color: var(--gold); color: var(--gold); background: rgba(247, 183, 51, .1); }
+  .big-status { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+  .order-box { margin-top: 16px; padding: 16px; border-radius: var(--radius); background: var(--coal); border: 1px solid var(--line); }
+  footer { padding: 30px 0 40px; color: var(--muted); text-align: center; font-size: .95rem; }
+  footer a { display: inline-block; padding: 13px 4px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Bukhara menu home"><img src="../logo.jpg" alt="" width="40" height="40"><b>BUKHARA</b></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME: choose a branch -->
+  <section id="home" class="view" aria-labelledby="homeTitle">
+    <div class="hero">
+      <img src="../logo.jpg" alt="Bukhara Brick Oven Pizza, Fry & Grill logo" width="132" height="132" fetchpriority="high">
+      <h1 id="homeTitle">Scan. Choose. <span>Order.</span></h1>
+      <p>Brick Oven Pizza · Fry &amp; Grill</p>
+    </div>
+    <div id="trackBanner"></div>
+    <h2 class="section-title">Choose your branch</h2>
+    <div class="branches" id="branchList" aria-live="polite"><p class="muted">Loading branches…</p></div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="view" hidden aria-labelledby="branchName">
+    <div class="menu-head">
+      <button class="icon-btn" type="button" id="backBtn" aria-label="Back to branches">←</button>
+      <div>
+        <h2 id="branchName"></h2>
+        <div class="chips"><span id="branchStatus"></span><span class="pill" id="tableChip" hidden></span></div>
+      </div>
+    </div>
+    <p class="notice" id="closedNote" hidden></p>
+    <div id="menuTrack"></div>
+    <div class="tools">
+      <label class="sr" for="search">Search the menu</label>
+      <input class="input search" id="search" type="search" placeholder="Search dishes… e.g. shrimp" autocomplete="off">
+      <div class="cats" id="cats" role="group" aria-label="Menu categories"></div>
+    </div>
+    <div id="dishList" aria-live="polite"></div>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- ORDER TRACKING -->
+  <section id="track" class="view" hidden aria-labelledby="trackTitle">
+    <div class="menu-head">
+      <button class="icon-btn" type="button" id="trackBack" aria-label="Back to the menu">←</button>
+      <h2 id="trackTitle">Your order</h2>
+    </div>
+    <div id="trackBody" aria-live="polite"><p class="muted">Loading your order…</p></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Pay at the restaurant · <a href="https://www.instagram.com/bukharatt/" target="_blank" rel="noopener">@bukharatt</a> · <a href="mailto:bukharatt@gmail.com">bukharatt@gmail.com</a></p>
+</footer>
+
+<div class="cartbar" id="cartBar" hidden>
+  <button class="btn btn-red" type="button" id="openCart"><span>View order · <span id="cartCount">0</span></span><span id="cartTotal">TT$0</span></button>
+</div>
+
+<dialog class="sheet" id="cart" aria-labelledby="cartTitle">
+  <form id="checkout" novalidate>
+    <div class="sheet-head"><h2 id="cartTitle">Your order</h2><button class="icon-btn" type="button" id="closeCart" aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <p class="muted" id="cartBranch"></p>
+      <ul class="lines" id="cartLines"></ul>
+      <label class="field" for="notes">Notes for the kitchen <span class="muted">(optional)</span></label>
+      <textarea class="input" id="notes" maxlength="300" placeholder="e.g. no onions, extra garlic sauce"></textarea>
+      <fieldset>
+        <legend>Order type</legend>
+        <div class="types">
+          <label><input type="radio" name="type" value="dine-in" checked> Dine-in</label>
+          <label><input type="radio" name="type" value="pick-up"> Pick-up</label>
+        </div>
+      </fieldset>
+      <label class="field" for="custName">Your name</label>
+      <input class="input" id="custName" maxlength="60" autocomplete="given-name" required>
+      <div id="tableField">
+        <label class="field" for="tableNo">Table number</label>
+        <input class="input" id="tableNo" type="number" inputmode="numeric" min="1" max="200">
+      </div>
+      <p class="total"><span>Total</span><b id="sheetTotal">TT$0</b></p>
+      <p class="pay">No online payment. You pay at the restaurant.</p>
+      <p class="error" id="formError" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn-red btn-block" type="submit" id="placeBtn">Place order</button>
+        <a class="btn btn-wa btn-block" id="waBtn" target="_blank" rel="noopener">Send on WhatsApp instead</a>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script src="vendor/supabase-2.120.1.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/shared.js" defer></script>
+<script src="js/customer.js" defer></script>
+</body>
+</html>

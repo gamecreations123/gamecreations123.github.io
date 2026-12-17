@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bukhara — Owner panel</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0e0e">
+<link rel="icon" href="../logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .login { max-width: 420px; margin: 40px auto; padding: 24px; border-radius: var(--radius); background: var(--coal); border: 1px solid var(--line); }
+  .login h1 { font-size: 2.6rem; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0; position: sticky; top: 60px; z-index: 20; background: var(--black); }
+  .tab { flex: none; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--line); background: transparent; cursor: pointer;
+    font-family: var(--cond); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .tab[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+  .panel h2 { font-size: 2.2rem; margin: 10px 0 4px; }
+  .bar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 10px 0; }
+  .bar-row .input { width: auto; min-width: 150px; }
+  .alerts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .new-flag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #111; font-family: var(--cond); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .orders { display: grid; gap: 12px; margin-top: 8px; }
+  @media (min-width: 760px) { .orders { grid-template-columns: 1fr 1fr; } }
+  .order { padding: 16px; border-radius: var(--radius); background: var(--coal); border: 2px solid var(--line); }
+  .order.is-new { border-color: var(--gold); animation: pulse 1s 3; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(247, 183, 51, .35); } }
+  .order header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .order h3 { font-size: 1.9rem; }
+  .order .where { color: var(--red-text); font-family: var(--cond); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .order ul { margin: 8px 0; padding-left: 18px; }
+  .order .notes { padding: 8px 10px; border-left: 3px solid var(--gold); background: rgba(247, 183, 51, .08); margin: 8px 0; }
+  .order .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .order .tot { font-family: var(--display); font-size: 1.6rem; color: var(--gold); }
+  .sbadge { padding: 3px 10px; border-radius: 999px; font-family: var(--cond); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; }
+  .s-received { color: var(--gold); } .s-preparing { color: #7cc4ff; } .s-ready { color: var(--green); } .s-completed, .s-cancelled { color: var(--muted); }
+  .cat-block { margin: 18px 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .cat-block > header { display: flex; align-items: center; gap: 8px; }
+  .cat-block h3 { font-size: 1.8rem; color: var(--gold); margin-right: auto; }
+  .dish-row { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 12px 0; border-top: 1px dashed var(--line); }
+  .dish-row.off { opacity: .6; }
+  .dish-row .thumb { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; background: var(--coal2); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .8rem; text-align: center; }
+  .dish-row .grid { display: grid; gap: 8px; grid-template-columns: 1fr 120px; }
+  .dish-row .grid .full { grid-column: 1 / -1; }
+  .dish-row .input { margin-top: 0; min-height: 44px; }
+  .dish-row .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+  .check input { width: 22px; height: 22px; accent-color: var(--red); }
+  .file { position: relative; overflow: hidden; }
+  .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .stats { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin: 10px 0; }
+  @media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { padding: 14px; border-radius: var(--radius); background: var(--coal); border: 1px solid var(--line); }
+  .stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 2.2rem; color: var(--white); }
+  .chart { margin: 8px 0 20px; }
+  .chart .r { display: grid; grid-template-columns: 130px 1fr 74px; gap: 8px; align-items: center; margin: 6px 0; }
+  .chart .r span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chart .track { height: 14px; border-radius: 7px; background: var(--coal2); overflow: hidden; }
+  .chart .fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); }
+  .chart .r b { text-align: right; font-weight: 600; }
+  .hours { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .hours td, .hours th { padding: 6px 4px; text-align: left; }
+  .hours .input { min-width: 0; margin: 0; }
+  .branch-form { margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .branch-form h3 { color: var(--red); font-size: 2rem; }
+  /* QR cards */
+  .qr-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+  .qr-card { background: #111; color: #fff; border: 2px solid var(--gold); border-radius: 18px; padding: 18px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+  .qr-card img.logo { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 6px; }
+  .qr-card .cta { font-family: var(--display); font-size: 2rem; line-height: 1; }
+  .qr-card .qr { background: #fff; border-radius: 12px; padding: 10px; margin: 10px auto; width: 190px; }
+  .qr-card .qr svg { display: block; width: 100%; height: auto; }
+  .qr-card .tbl { font-family: var(--display); font-size: 2.4rem; color: var(--gold); line-height: 1; }
+  .qr-card .br { font-family: var(--display); font-size: 1.6rem; color: var(--red); }
+  .qr-card .tag { font-family: var(--cond); font-weight: 700; letter-spacing: .14em; font-size: .85rem; color: #ddd; }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: #fff; }
+    body > *:not(main), main > *:not(#adminApp), #adminApp > *:not(#p-qr), #p-qr > *:not(.qr-sheet) { display: none !important; }
+    .qr-sheet { grid-template-columns: 1fr 1fr; gap: 8mm; }
+    .qr-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; height: 130mm; display: flex; flex-direction: column; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Open the customer menu"><img src="../logo.jpg" alt="" width="40" height="40"><b>BUKHARA</b></a>
+    <span class="muted" id="who"></span>
+    <button class="btn btn-ghost" type="button" id="signOut" hidden>Sign out</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="login" id="login" hidden>
+    <h1>Owner panel</h1>
+    <p class="muted">Sign in with the owner account.</p>
+    <label class="field" for="email">Email</label>
+    <input class="input" id="email" type="email" autocomplete="username" required>
+    <label class="field" for="password">Password</label>
+    <input class="input" id="password" type="password" autocomplete="current-password" required>
+    <p class="error" id="loginError" role="alert"></p>
+    <button class="btn btn-red btn-block" type="submit">Sign in</button>
+  </form>
+
+  <div id="adminApp" hidden>
+    <h1 class="sr">Bukhara owner panel</h1>
+    <div class="tabs" role="tablist" aria-label="Owner panel sections">
+      <button class="tab" role="tab" type="button" id="t-orders" aria-controls="p-orders" aria-selected="true">Live orders <span id="newCount" class="new-flag" hidden></span></button>
+      <button class="tab" role="tab" type="button" id="t-menu" aria-controls="p-menu" aria-selected="false" tabindex="-1">Menu</button>
+      <button class="tab" role="tab" type="button" id="t-stats" aria-controls="p-stats" aria-selected="false" tabindex="-1">Statistics</button>
+      <button class="tab" role="tab" type="button" id="t-qr" aria-controls="p-qr" aria-selected="false" tabindex="-1">QR codes</button>
+      <button class="tab" role="tab" type="button" id="t-settings" aria-controls="p-settings" aria-selected="false" tabindex="-1">Settings</button>
+    </div>
+
+    <section class="panel" id="p-orders" role="tabpanel" aria-labelledby="t-orders">
+      <h2>Live orders</h2>
+      <div class="bar-row">
+        <label class="field">Branch<select class="input" id="fBranch"><option value="">All branches</option></select></label>
+        <label class="field">Status<select class="input" id="fStatus">
+          <option value="active">Active (to do)</option><option value="received">Received</option><option value="preparing">Preparing</option>
+          <option value="ready">Ready</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option><option value="">All</option>
+        </select></label>
+        <div class="alerts"><button class="btn btn-ghost" type="button" id="soundBtn" aria-pressed="false">🔔 Turn on sound alerts</button><span class="muted" id="live"></span></div>
+      </div>
+      <div class="orders" id="orderList" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="p-menu" role="tabpanel" aria-labelledby="t-menu" hidden>
+      <h2>Menu</h2>
+      <p class="muted">Leave the price empty to show “Price to confirm” (not orderable). Untick <b>Available</b> when a dish is sold out: it disappears from the customer menu.</p>
+      <div id="menuEditor"></div>
+    </section>
+
+    <section class="panel" id="p-stats" role="tabpanel" aria-labelledby="t-stats" hidden>
+      <h2>Statistics</h2>
+      <p class="muted">Trinidad time. Cancelled orders are not counted.</p>
+      <div id="statsBody"></div>
+    </section>
+
+    <section class="panel" id="p-qr" role="tabpanel" aria-labelledby="t-qr" hidden>
+      <h2>QR table cards</h2>
+      <div class="bar-row">
+        <label class="field">Branch<select class="input" id="qrBranch"></select></label>
+        <label class="field">From table<input class="input" id="qrFrom" type="number" min="1" max="200" value="1"></label>
+        <label class="field">To table<input class="input" id="qrTo" type="number" min="1" max="200" value="20"></label>
+        <label class="check"><input type="checkbox" id="qrPickup"> Add a pick-up card (no table)</label>
+      </div>
+      <label class="field" for="qrBase">Menu address (where the QR codes point)</label>
+      <input class="input" id="qrBase" type="url">
+      <div class="bar-row">
+        <button class="btn btn-red" type="button" id="qrMake">Generate cards</button>
+        <button class="btn btn-ghost" type="button" id="qrPrint" disabled>Print / Save as PDF</button>
+      </div>
+      <p class="error" id="qrError" role="alert"></p>
+      <div class="qr-sheet" id="qrSheet"></div>
+    </section>
+
+    <section class="panel" id="p-settings" role="tabpanel" aria-labelledby="t-settings" hidden>
+      <h2>Branch settings</h2>
+      <p class="muted">Closing time earlier than opening time means the branch closes after midnight.</p>
+      <div id="settingsBody"></div>
+    </section>
+  </div>
+</main>
+
+<script src="vendor/supabase-2.120.1.js" defer></script>
+<script src="vendor/qrcode-generator-2.0.4.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/shared.js" defer></script>
+<script src="js/admin.js" defer></script>
+</body>
+</html>
