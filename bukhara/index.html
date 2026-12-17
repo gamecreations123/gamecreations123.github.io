@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#7a1f12">
 <meta property="og:title" content="Bukhara | Brick Oven Pizza">
 <meta property="og:description" content="Brick oven pizza in Arima, Arima Broadway and San Juan. Call to order.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bukhara">
 <style>
   :root { --red:#7a1f12; --fire:#e2572b; --cream:#fbf5ec; --ink:#2a1a14; }
   * { box-sizing:border-box; }
@@ -66,7 +71,8 @@
 
   <section id="menu">
     <h2>Menu</h2>
-    <div id="menu-list"></div>
+    <p><small>Sample menu for this demo. Dishes and prices are examples.</small></p>
+    <div id="menu-list" class="card"></div>
   </section>
 </main>
 
@@ -79,7 +85,15 @@
 
 <script>
   // Add dishes here: { name, desc, price }. Leave empty to show the "call us" message.
-  const MENU = [];
+  // shortcut: sample dishes and prices for the demo, replace with the owner's real menu.
+  const MENU = [
+    { name:'Margherita', desc:'Tomato sauce, fresh mozzarella, basil', price:85 },
+    { name:'Pepperoni', desc:'Tomato sauce, mozzarella, pepperoni', price:95 },
+    { name:'BBQ Chicken', desc:'BBQ sauce, chicken, onions, mozzarella', price:110 },
+    { name:'Veggie Supreme', desc:'Peppers, mushrooms, olives, onions, corn', price:100 },
+    { name:'Meat Lovers', desc:'Pepperoni, beef, sausage, bacon', price:125 },
+    { name:'Garlic Knots', desc:'Brick-oven baked, garlic butter', price:35 },
+  ];
 
   const list = document.getElementById('menu-list');
   if (!MENU.length) {
