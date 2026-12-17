@@ -173,6 +173,92 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
 .copy{margin-top:26px;color:#8d8175;font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Upgrade: actions, status, ordering ===== */
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--gold);color:#111;font-size:.85rem;letter-spacing:0}
+.count[hidden]{display:none}
+.hdr-actions{display:flex;gap:8px;flex:none}
+button.call-btn{border:0;cursor:pointer}
+.call-btn.ghost{background:transparent;border:2px solid var(--line);color:var(--cream)}
+.call-btn.ghost:hover{background:transparent;border-color:var(--gold);color:var(--gold)}
+@media(max-width:1100px){nav{display:none}}
+@media(max-width:760px){.hdr-actions{display:none}}
+.mbar{display:none}
+@media(max-width:760px){
+  body{--bottom-padding:calc(80px + env(safe-area-inset-bottom,0px))}
+  .mbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:rgba(17,16,16,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:58px;border-radius:14px;border:2px solid var(--line);
+    background:var(--coal);color:var(--cream);text-decoration:none;cursor:pointer;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;font-size:1rem}
+  .mbar .main{background:var(--red);border-color:var(--red);color:#fff}
+}
+.st{display:inline-flex;align-items:center;gap:7px;font-style:normal;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.92rem;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.st:empty{display:none}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.st.open{color:#4ade80;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.5)}
+.st.closed{color:#ff7a70;background:rgba(255,122,112,.12);border:1px solid rgba(255,122,112,.5)}
+.hero-branches span{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px}
+.open-count{margin:16px 0 0;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.loc .st{margin:8px 0 6px}
+.loc-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.lbtn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--line);text-decoration:none;
+  font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:1rem}
+.lbtn:hover{border-color:var(--gold);color:var(--gold)}
+.lbtn.red{background:var(--red);border-color:var(--red);color:#fff}
+.lbtn.red:hover{background:var(--red-dark);color:#fff}
+/* Menu tools */
+.menu-tools{display:grid;gap:16px;margin-top:34px}
+.search input{width:100%;max-width:560px;min-height:52px;background:var(--coal);border:2px solid var(--line);color:var(--white);border-radius:999px;padding:12px 22px;font:inherit;font-size:1.05rem}
+.search input::placeholder{color:#9b8f84}
+.search input:focus{border-color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tabs{margin:0}
+.tab[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.cat-h{font-size:2rem;color:var(--gold);margin:40px 0 0}
+.item .ctl:empty{display:none}
+.item .ctl{margin-top:10px}
+.add,.qty button{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);background:transparent;border:2px solid var(--line)}
+.add{min-height:44px;padding:8px 18px;border-radius:999px;font-size:1rem}
+.add:hover,.qty button:hover{border-color:var(--gold);color:var(--gold)}
+.qty{display:inline-flex;align-items:center;gap:12px}
+.qty button{width:44px;height:44px;border-radius:50%;font-size:1.3rem;line-height:1;padding:0}
+.qty span{min-width:22px;text-align:center;font-weight:700;color:var(--white)}
+.only{display:inline-block;margin-top:8px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 12px;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem}
+.empty{color:var(--muted)}
+/* Order builder */
+.order-box{background:var(--coal);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:34px;max-width:760px}
+.order-box label{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.order-box select{display:block;width:100%;min-height:52px;margin-top:8px;background:var(--black);color:var(--white);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit}
+.cart{list-style:none;margin:22px 0 8px;padding:0}
+.cart li{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;border-bottom:1px dashed #4a423c}
+.cart .nm{flex:1 1 100%;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.04em;text-transform:uppercase;color:var(--white)}
+.cart .pr{margin-left:auto;font-family:"Bebas Neue","Arial Narrow",sans-serif;color:var(--gold);font-size:1.4rem}
+@media(min-width:620px){.cart .nm{flex:1 1 auto}}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 0;font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:2rem;color:var(--white)}
+.total b{color:var(--gold);font-weight:400}
+.order-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn-wa{background:#25d366;color:#082a14}
+.btn-wa:hover{background:#1ebe5a}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.hint{color:var(--muted);margin:12px 0 0;min-height:1.5em}
+/* Branch sheet */
+dialog.sheet{background:var(--coal);color:var(--cream);border:1px solid var(--line);border-radius:20px;padding:20px;width:min(480px,calc(100% - 24px))}
+dialog.sheet::backdrop{background:rgba(0,0,0,.65)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet-head h2{font-size:2rem}
+.sheet-head button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--cream);font-size:1.1rem;cursor:pointer}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:60px;padding:12px 14px;margin-top:10px;border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.srow:hover{border-color:var(--gold)}
+.srow b{display:block;color:var(--red);font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:1.5rem;letter-spacing:.02em}
+.srow small{color:var(--muted);font-size:.95rem}
+/* Reviews */
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:42px}
+.review{margin:0;background:var(--coal);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.review .stars{color:var(--gold);font-size:1.3rem;letter-spacing:.12em}
+.review blockquote{margin:12px 0;color:var(--cream)}
+.review figcaption{color:var(--muted);font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -185,12 +271,17 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
     </a>
     <nav aria-label="Main">
       <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
       <a href="#oven">The Oven</a>
       <a href="#videos">Videos</a>
       <a href="#locations">Locations</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="call-btn" href="#locations">Call to Order</a>
+    <div class="hdr-actions">
+      <button class="call-btn ghost" type="button" data-sheet="call">Call</button>
+      <a class="call-btn" href="#order">Order<span class="count" data-count hidden></span></a>
+      <button class="call-btn ghost" type="button" data-sheet="dir">Directions</button>
+    </div>
   </div>
 </header>
 
@@ -205,15 +296,16 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
       <h1>Brick Oven Pizza<br><span class="gold">Fry</span> <span class="red">&amp;</span> <span class="gold">Grill</span></h1>
       <p>Stone-baked pizzas straight from the brick oven, juicy burgers, hoagies, gyros and a proper Trini breakfast — now at four pick-up locations across Trinidad.</p>
       <div class="cta-row">
-        <a class="btn btn-red" href="#locations">Call to Order</a>
+        <a class="btn btn-red" href="#order">Order Now</a>
         <a class="btn btn-ghost" href="#menu">See the Menu</a>
       </div>
       <div class="hero-branches" aria-label="Branches">
-        <span><b>San Juan</b> · 78PIZZA</span>
-        <span><b>Curepe</b> · 474-3430</span>
-        <span><b>Arima</b> · 77PIZZA</span>
-        <span><b>Broadway Arima</b> · 47PIZZA</span>
+        <span><b>San Juan</b> · 78PIZZA <i class="st" data-status="sanjuan"></i></span>
+        <span><b>Curepe</b> · 474-3430 <i class="st" data-status="curepe"></i></span>
+        <span><b>Arima</b> · 77PIZZA <i class="st" data-status="arima"></i></span>
+        <span><b>Broadway Arima</b> · 47PIZZA <i class="st" data-status="broadway"></i></span>
       </div>
+      <p class="open-count" id="openCount" aria-live="polite"></p>
     </div>
   </section>
 
@@ -257,11 +349,34 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
     <div class="wrap">
       <p class="eyebrow">Eat well</p>
       <h2>The Menu</h2>
-      <p class="lead">Prices in TT$. Call your nearest branch to order for pick-up.</p>
+      <p class="lead">Prices in TT$. Search or pick a category, tap <b>+ Add</b> to build your order, then send it to your branch on WhatsApp.</p>
 
-      <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs"></div>
-      <div class="menu-grid" id="menuGrid" role="tabpanel"></div>
+      <div class="menu-tools">
+        <label class="search"><span class="sr">Search the menu</span><input id="menuSearch" type="search" placeholder="Search the menu… e.g. shrimp" autocomplete="off"></label>
+        <div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
+      </div>
+      <div id="menuGrid" aria-live="polite"></div>
       <p class="menu-note"><b>Breakfast</b> is served exclusively at our <b>Arima Broadway</b> branch — call <a href="tel:+18684774992">47PIZZA (477-4992)</a> for the day's breakfast menu.</p>
+    </div>
+  </section>
+
+  <!-- ORDER BUILDER (WhatsApp) -->
+  <section class="section" id="order">
+    <div class="wrap">
+      <p class="eyebrow">Pick-up order</p>
+      <h2>Build Your Order</h2>
+      <p class="lead">Choose your branch, tap <b>+ Add</b> on any dish in the menu, and send the order straight to the branch on WhatsApp. No app, no sign-up.</p>
+      <div class="order-box">
+        <label for="orderBranch">Pick-up branch</label>
+        <select id="orderBranch"><option value="">Choose a branch…</option></select>
+        <ul class="cart" id="cartList"></ul>
+        <p class="total"><span>Total</span><b id="cartTotal">TT$0</b></p>
+        <div class="order-actions">
+          <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener" aria-disabled="true">Send order on WhatsApp</a>
+          <a class="btn btn-ghost" id="callBtn" href="#locations">Call to order</a>
+        </div>
+        <p class="hint" id="orderHint" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
@@ -360,6 +475,15 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
     </div>
   </section>
 
+  <!-- REVIEWS: filled from REVIEWS in the script; stays hidden while empty -->
+  <section class="section" id="reviews" hidden>
+    <div class="wrap">
+      <p class="eyebrow">Reviews</p>
+      <h2>What People Say</h2>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+  </section>
+
   <!-- LOCATIONS -->
   <section class="section" id="locations" style="padding-top:20px">
     <div class="wrap">
@@ -369,6 +493,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
       <div class="loc-grid">
         <article class="loc">
           <h3>San Juan</h3>
+          <i class="st" data-status="sanjuan"></i>
           <p class="addr">#6 Railway Road</p>
           <p class="hours">
             11:00AM – 10:00PM <span>(Weekdays)</span><br>
@@ -376,10 +501,15 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
             12:00PM – 10:00PM <span>(Sunday)</span>
           </p>
           <a class="call" href="tel:+18687874992">Call: 78PIZZA (787-4992)</a>
+          <div class="loc-actions">
+            <a class="lbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Bukhara%20San%20Juan%2C%20%236%20Railway%20Road%2C%20Trinidad" target="_blank" rel="noopener">Get Directions</a>
+            <a class="lbtn red" href="#order" data-pick="sanjuan">Order Here</a>
+          </div>
         </article>
 
         <article class="loc">
           <h3>Curepe</h3>
+          <i class="st" data-status="curepe"></i>
           <p class="addr">#19 Southern Main Road, Curepe</p>
           <p class="hours">
             11:00AM – 1:00AM <span>(Weekdays)</span><br>
@@ -387,10 +517,15 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
             3:00PM – 1:00AM <span>(Sunday)</span>
           </p>
           <a class="call" href="tel:+18684743430">Call: 474-3430</a>
+          <div class="loc-actions">
+            <a class="lbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Bukhara%20Curepe%2C%20%2319%20Southern%20Main%20Road%2C%20Curepe%2C%20Trinidad" target="_blank" rel="noopener">Get Directions</a>
+            <a class="lbtn red" href="#order" data-pick="curepe">Order Here</a>
+          </div>
         </article>
 
         <article class="loc">
           <h3>Arima</h3>
+          <i class="st" data-status="arima"></i>
           <p class="addr">#78 O'Meara Road, Arima</p>
           <p class="hours">
             11:00AM – 10:00PM <span>(Mon – Thurs)</span><br>
@@ -398,17 +533,26 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
             12:00PM – 10:00PM <span>(Sunday)</span>
           </p>
           <a class="call" href="tel:+18687774992">Call: 77PIZZA (777-4992)</a>
+          <div class="loc-actions">
+            <a class="lbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Bukhara%20Arima%2C%20%2378%20O'Meara%20Road%2C%20Arima%2C%20Trinidad" target="_blank" rel="noopener">Get Directions</a>
+            <a class="lbtn red" href="#order" data-pick="arima">Order Here</a>
+          </div>
         </article>
 
         <article class="loc">
           <h3>Broadway Arima</h3>
-          <p class="addr">#17 Broadway Arima, Port of Spain</p>
+          <i class="st" data-status="broadway"></i>
+          <p class="addr">#17 Broadway Arima</p>
           <p class="hours">
             11:00AM – 10:00PM <span>(Mon – Thurs)</span><br>
             11:00AM – 11:00PM <span>(Fri &amp; Sat)</span><br>
             12:00PM – 10:00PM <span>(Sunday)</span>
           </p>
-          <a class="call" href="tel:+18684774992">Call: 47PIZZA (477-4992)</a><br>
+          <a class="call" href="tel:+18684774992">Call: 47PIZZA (477-4992)</a>
+          <div class="loc-actions">
+            <a class="lbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Bukhara%20Broadway%20Arima%2C%20%2317%20Broadway%20Arima%2C%20Trinidad" target="_blank" rel="noopener">Get Directions</a>
+            <a class="lbtn red" href="#order" data-pick="broadway">Order Here</a>
+          </div>
           <span class="badge">Trini Breakfast Here</span>
         </article>
       </div>
@@ -462,9 +606,40 @@ footer{border-top:1px solid var(--line);padding:52px 0 40px;background:#0d0c0c}
   </div>
 </footer>
 
+<nav class="mbar" aria-label="Quick actions">
+  <button type="button" data-sheet="call">📞 Call</button>
+  <a class="main" href="#order">Order<span class="count" data-count hidden></span></a>
+  <button type="button" data-sheet="dir">📍 Directions</button>
+</nav>
+
+<dialog class="sheet" id="branchSheet" aria-labelledby="sheetTitle">
+  <form method="dialog" class="sheet-head"><h2 id="sheetTitle">Choose a branch</h2><button aria-label="Close">✕</button></form>
+  <div id="sheetList"></div>
+</dialog>
+
 <script>
+// ===== CONFIG =====
+// TODO-CONFIRM-WITH-OWNER: confirm these numbers have WhatsApp.
+// hours: index 0=Sunday … 6=Saturday, [open, close] in minutes after midnight; close > 1440 = closes after midnight.
+// "Weekdays" is read as Mon–Thu, because Fri & Sat have their own hours.
+var BRANCHES = {
+  sanjuan:  { name: 'San Juan', addr: '#6 Railway Road', phone: '18687874992', label: '78PIZZA (787-4992)',
+              hours: [[720,1320],[660,1320],[660,1320],[660,1320],[660,1320],[660,1440],[660,1440]] },
+  curepe:   { name: 'Curepe', addr: '#19 Southern Main Road, Curepe', phone: '18684743430', label: '474-3430',
+              hours: [[900,1500],[660,1500],[660,1500],[660,1500],[660,1500],[660,1620],[660,1620]] },
+  arima:    { name: 'Arima', addr: "#78 O'Meara Road, Arima", phone: '18687774992', label: '77PIZZA (777-4992)',
+              hours: [[720,1320],[660,1320],[660,1320],[660,1320],[660,1320],[660,1380],[660,1380]] },
+  broadway: { name: 'Broadway Arima', addr: '#17 Broadway Arima', phone: '18684774992', label: '47PIZZA (477-4992)',
+              hours: [[720,1320],[660,1320],[660,1320],[660,1320],[660,1320],[660,1380],[660,1380]] }
+};
+
+// TODO-CONFIRM-WITH-OWNER: add 3–5 real customer reviews, with the customer's permission, e.g.
+// { name: 'Customer name', stars: 5, text: 'Exact review text', source: 'Google' }
+// The "What People Say" section stays hidden while this list is empty.
+var REVIEWS = [];
+
 var MENU = {
-  "Pizzas": [
+  "Pizza": [
     ["Chicken Pizza", 45, "Brick-oven baked with seasoned chicken."],
     ["Beef Pizza", 50, "Brick-oven baked with savoury beef."],
     ["Lamb Pizza", 55, "Brick-oven baked with tender lamb."],
@@ -497,7 +672,7 @@ var MENU = {
     ["Chicken Alfredo", 75, ""],
     ["Shrimp Alfredo", 85, ""]
   ],
-  "Sides & Drinks": [
+  "Sides": [
     ["Fries", 20, "Golden seasoned fries."],
     ["Seasoned Wedges", 25, ""],
     ["Mozzarella Sticks", 25, ""],
@@ -521,28 +696,183 @@ var MENU = {
   ]
 };
 
-var tabsEl = document.getElementById('tabs');
-var gridEl = document.getElementById('menuGrid');
-var cats = Object.keys(MENU);
-
-function renderMenu(cat){
-  gridEl.innerHTML = MENU[cat].map(function(it){
-    var price = it[1] === null ? '' : '<span class="pr">TT$' + it[1] + '</span>';
-    var desc = it[2] ? '<p>' + it[2] + '</p>' : '';
-    return '<div class="item"><div class="row"><span class="nm">' + it[0] + '</span><span class="dots"></span>' + price + '</div>' + desc + '</div>';
-  }).join('');
-  var btns = tabsEl.querySelectorAll('.tab');
-  btns.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.cat === cat ? 'true' : 'false'); });
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+}
+function mapsUrl(b) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Bukhara ' + b.name + ', ' + b.addr + ', Trinidad');
 }
 
-cats.forEach(function(cat){
+// ===== OPEN NOW (America/Port_of_Spain) =====
+function nowTT() {
+  var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Port_of_Spain', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+  var get = function (t) { return parts.filter(function (x) { return x.type === t; })[0].value; };
+  return { day: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday')), min: (+get('hour') % 24) * 60 + +get('minute') };
+}
+function fmt(m) {
+  m = m % 1440;
+  var h = Math.floor(m / 60), mm = m % 60;
+  return (h % 12 || 12) + ':' + (mm < 10 ? '0' : '') + mm + (h < 12 ? 'AM' : 'PM');
+}
+function statusAt(hours, day, min) {
+  var today = hours[day], yesterday = hours[(day + 6) % 7];
+  if (yesterday[1] > 1440 && min < yesterday[1] - 1440) return { open: true, text: 'Closes ' + fmt(yesterday[1]) };
+  if (min >= today[0] && min < today[1]) return { open: true, text: 'Closes ' + fmt(today[1]) };
+  if (min < today[0]) return { open: false, text: 'Opens ' + fmt(today[0]) };
+  return { open: false, text: 'Opens ' + fmt(hours[(day + 1) % 7][0]) + ' tomorrow' };
+}
+// self-check of the after-midnight logic
+console.assert(statusAt(BRANCHES.curepe.hours, 0, 150).text === 'Closes 3:00AM', 'Curepe Sun 2:30AM still open from Saturday');
+console.assert(statusAt(BRANCHES.curepe.hours, 1, 120).text === 'Opens 11:00AM', 'Curepe Mon 2AM closed');
+console.assert(statusAt(BRANCHES.sanjuan.hours, 5, 1410).text === 'Closes 12:00AM', 'San Juan Fri 11:30PM');
+console.assert(statusAt(BRANCHES.arima.hours, 2, 1330).text === 'Opens 11:00AM tomorrow', 'Arima Tue 10:10PM');
+
+var openCountEl = document.getElementById('openCount');
+function updateStatus() {
+  var now = nowTT(), openN = 0;
+  Object.keys(BRANCHES).forEach(function (k) {
+    var s = BRANCHES[k].status = statusAt(BRANCHES[k].hours, now.day, now.min);
+    if (s.open) openN++;
+    document.querySelectorAll('[data-status="' + k + '"]').forEach(function (el) {
+      el.className = 'st ' + (s.open ? 'open' : 'closed');
+      el.textContent = (s.open ? 'Open now · ' : 'Closed · ') + s.text;
+    });
+  });
+  openCountEl.textContent = openN + ' of 4 branches open now';
+}
+updateStatus();
+setInterval(updateStatus, 60000);
+
+// ===== MENU: search + category filter + add to order =====
+var ITEMS = [];
+Object.keys(MENU).forEach(function (cat) {
+  MENU[cat].forEach(function (it) { ITEMS.push({ id: ITEMS.length, cat: cat, name: it[0], price: it[1], desc: it[2] }); });
+});
+var cart = {}; // item id -> quantity
+var tabsEl = document.getElementById('tabs');
+var gridEl = document.getElementById('menuGrid');
+var searchEl = document.getElementById('menuSearch');
+var activeCat = 'All';
+
+['All'].concat(Object.keys(MENU)).forEach(function (cat) {
   var b = document.createElement('button');
   b.className = 'tab'; b.type = 'button'; b.textContent = cat; b.dataset.cat = cat;
-  b.setAttribute('role','tab'); b.setAttribute('aria-selected','false');
-  b.addEventListener('click', function(){ renderMenu(cat); });
+  b.addEventListener('click', function () { activeCat = cat; renderMenu(); });
   tabsEl.appendChild(b);
 });
-renderMenu(cats[0]);
+searchEl.addEventListener('input', renderMenu);
+
+function qtyControls(it, addLabel) {
+  var q = cart[it.id] || 0;
+  if (!q) return addLabel ? '<button class="add" type="button" data-add="' + it.id + '" aria-label="Add ' + esc(it.name) + ' to your order">+ Add</button>' : '';
+  return '<span class="qty"><button type="button" data-sub="' + it.id + '" aria-label="Remove one ' + esc(it.name) + '">−</button>'
+    + '<span>' + q + '</span><button type="button" data-add="' + it.id + '" aria-label="Add one more ' + esc(it.name) + '">+</button></span>';
+}
+function itemHtml(it) {
+  return '<div class="item"><div class="row"><span class="nm">' + esc(it.name) + '</span><span class="dots"></span>'
+    + (it.price === null ? '' : '<span class="pr">TT$' + it.price + '</span>') + '</div>'
+    + (it.desc ? '<p>' + esc(it.desc) + '</p>' : '')
+    + (it.cat === 'Trini Breakfast' ? '<span class="only">Arima Broadway only</span>' : '')
+    + '<div class="ctl">' + (it.price === null ? '' : qtyControls(it, true)) + '</div></div>';
+}
+function renderMenu() {
+  var q = searchEl.value.trim().toLowerCase(), html = '';
+  Object.keys(MENU).forEach(function (cat) {
+    if (activeCat !== 'All' && activeCat !== cat) return;
+    var list = ITEMS.filter(function (it) { return it.cat === cat && (!q || (it.name + ' ' + it.desc).toLowerCase().indexOf(q) > -1); });
+    if (!list.length) return;
+    html += (activeCat === 'All' ? '<h3 class="cat-h">' + esc(cat) + '</h3>' : '') + '<div class="menu-grid">' + list.map(itemHtml).join('') + '</div>';
+  });
+  gridEl.innerHTML = html || '<p class="empty">No dishes match “' + esc(searchEl.value) + '”. Try another word or choose “All”.</p>';
+  tabsEl.querySelectorAll('.tab').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === activeCat ? 'true' : 'false'); });
+}
+
+// ===== ORDER BUILDER (WhatsApp) =====
+var branchEl = document.getElementById('orderBranch');
+var cartEl = document.getElementById('cartList');
+var totalEl = document.getElementById('cartTotal');
+var waBtn = document.getElementById('waBtn');
+var callBtn = document.getElementById('callBtn');
+var hintEl = document.getElementById('orderHint');
+Object.keys(BRANCHES).forEach(function (k) {
+  var o = document.createElement('option');
+  o.value = k; o.textContent = BRANCHES[k].name;
+  branchEl.appendChild(o);
+});
+branchEl.addEventListener('change', renderCart);
+
+function orderText(b, ids, total) {
+  return ["Hi Bukhara! I'd like to place a pick-up order.", 'Branch: ' + b.name, '']
+    .concat(ids.map(function (id) { var it = ITEMS[id]; return cart[id] + ' x ' + it.name + ' — TT$' + cart[id] * it.price; }))
+    .concat(['', 'Total: TT$' + total]).join('\n');
+}
+function renderCart() {
+  var ids = Object.keys(cart), total = 0, count = 0;
+  cartEl.innerHTML = ids.length ? ids.map(function (id) {
+    var it = ITEMS[id], q = cart[id];
+    total += q * it.price; count += q;
+    return '<li><span class="nm">' + esc(it.name) + '</span>' + qtyControls(it, false) + '<span class="pr">TT$' + q * it.price + '</span></li>';
+  }).join('') : '<li class="empty">Your order is empty. Tap <b>+ Add</b> on any dish in the menu.</li>';
+  totalEl.textContent = 'TT$' + total;
+
+  var b = BRANCHES[branchEl.value];
+  callBtn.href = b ? 'tel:+' + b.phone : '#locations';
+  callBtn.textContent = b ? 'Call ' + b.label : 'Call to order';
+  if (b && ids.length) {
+    waBtn.href = 'https://wa.me/' + b.phone + '?text=' + encodeURIComponent(orderText(b, ids, total));
+    waBtn.removeAttribute('aria-disabled');
+  } else {
+    waBtn.removeAttribute('href');
+    waBtn.setAttribute('aria-disabled', 'true');
+  }
+  hintEl.textContent = !ids.length ? 'Add dishes from the menu to start your order.' : !b ? 'Choose your pick-up branch to send the order.' : '';
+  document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = count; el.hidden = !count; });
+}
+
+document.addEventListener('click', function (e) {
+  var pick = e.target.closest('[data-pick]');
+  if (pick) { branchEl.value = pick.dataset.pick; renderCart(); return; }
+  var t = e.target.closest('[data-add],[data-sub]');
+  if (!t) return;
+  var add = t.hasAttribute('data-add'), id = +(add ? t.dataset.add : t.dataset.sub);
+  var box = t.closest('#menuGrid') ? '#menuGrid' : '#cartList';
+  cart[id] = (cart[id] || 0) + (add ? 1 : -1);
+  if (cart[id] <= 0) delete cart[id];
+  renderMenu(); renderCart();
+  // keep keyboard focus on the same control after re-render
+  var f = document.querySelector(box + ' [' + (add ? 'data-add' : 'data-sub') + '="' + id + '"]') || document.querySelector(box + ' [data-add="' + id + '"]');
+  if (f) f.focus();
+});
+
+// ===== CALL / DIRECTIONS SHEET =====
+var sheet = document.getElementById('branchSheet');
+document.querySelectorAll('[data-sheet]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (!sheet.showModal) { location.hash = '#locations'; return; }
+    var dir = btn.dataset.sheet === 'dir';
+    document.getElementById('sheetTitle').textContent = dir ? 'Get Directions' : 'Call a Branch';
+    document.getElementById('sheetList').innerHTML = Object.keys(BRANCHES).map(function (k) {
+      var b = BRANCHES[k], s = b.status;
+      return '<a class="srow" href="' + esc(dir ? mapsUrl(b) : 'tel:+' + b.phone) + '"' + (dir ? ' target="_blank" rel="noopener"' : '') + '>'
+        + '<span><b>' + esc(b.name) + '</b><small>' + esc(dir ? b.addr : b.label) + '</small></span>'
+        + '<i class="st ' + (s.open ? 'open' : 'closed') + '">' + (s.open ? 'Open' : 'Closed') + '</i></a>';
+    }).join('');
+    sheet.showModal();
+  });
+});
+
+// ===== REVIEWS =====
+if (REVIEWS.length) {
+  document.getElementById('reviews').hidden = false;
+  document.getElementById('reviewGrid').innerHTML = REVIEWS.map(function (r) {
+    return '<figure class="review"><div class="stars" role="img" aria-label="' + r.stars + ' out of 5 stars">'
+      + '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars) + '</div><blockquote>' + esc(r.text) + '</blockquote>'
+      + '<figcaption>' + esc(r.name) + (r.source ? ' · ' + esc(r.source) : '') + '</figcaption></figure>';
+  }).join('');
+}
+
+renderMenu();
+renderCart();
 
 // Videos: load Bukhara's Instagram reel only when tapped
 document.querySelectorAll('.video-poster').forEach(function(btn){
