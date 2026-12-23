@@ -3,7 +3,7 @@ import { SAMPLE } from './lessons.js';
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('kalimat.' + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem('kalimat.' + k, JSON.stringify(v)) };
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('kalimat.' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('kalimat.' + k, JSON.stringify(v)); } catch { /* storage blocked: keep working without saving */ } } };
 
 // ---------- i18n: `lang` = language of the meanings: es | en | both ----------
 let lang = store.get('lang', 'es');

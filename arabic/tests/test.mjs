@@ -32,8 +32,8 @@ await p.click('#sv'); await p.waitForSelector('.words', { state: 'attached' }); 
 await p.goto(BASE); ok('sentence translations saved from the creator', JSON.stringify(JSON.parse(await p.evaluate(() => localStorage.getItem('kalimat.lessons')))[0].lines) === JSON.stringify([{ es: 'Hola, libro', en: 'Hello, book' }, { es: 'Gracias', en: 'Thanks' }]));
 ok('custom lesson persists', (await p.locator('.lcard').count()) === 2);
 ok('no horizontal overflow on phone', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-await p.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/arabic-home.png' : '/dev/null' });
-await p.click('.lcard >> nth=0'); await p.click('#pp'); await p.waitForTimeout(1500); await p.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/arabic-lesson.png' : '/dev/null' });
+if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/arabic-home.png' });
+await p.click('.lcard >> nth=0'); await p.click('#pp'); await p.waitForTimeout(1500); if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/arabic-lesson.png' });
 
 p = await mk('iPad (gen 7)'); await p.goto(BASE); await p.click('.lcard'); ok('tablet layout fits', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 ok('no JS errors', errors.length === 0, errors.join('|'));
