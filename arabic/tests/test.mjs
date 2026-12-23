@@ -35,6 +35,20 @@ ok('no horizontal overflow on phone', await p.evaluate(() => document.documentEl
 if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/arabic-home.png' });
 await p.click('.lcard >> nth=0'); await p.click('#pp'); await p.waitForTimeout(1500); if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/arabic-lesson.png' });
 
+
+// ===== import a pasted YouTube transcript / SRT: all words appear on their own =====
+await p.goto(BASE + '#/create'); await p.fill('#ti', 'Importada'); await p.fill('#tr', '0:01\nمرحبا كيف حالك\n0:04\nأنا بخير [موسيقى] شكرا\n');
+await p.click('#imp'); await p.waitForSelector('#pp'); 
+ok('transcript import opens a lesson with every Arabic word (sound tags dropped)', (await p.locator('.tl').count()) === 2 && (await p.locator('.tl').first().locator('.a').textContent()) === 'مرحبا كيف حالك' && (await p.locator('.tl').nth(1).locator('.a').textContent()) === 'أنا بخير شكرا');
+await p.click('#pp'); const grow = []; for (let i = 0; i < 45; i++) { grow.push(await p.locator('.w').count()); await p.waitForTimeout(100); }
+ok('imported words appear one by one by themselves', grow.includes(1) && grow.includes(2) && grow.includes(3), grow.join());
+await p.click('.w >> nth=0'); ok('word without meaning offers a dictionary lookup link', (await p.locator('.modal .mean a').getAttribute('href')).includes('translate.google.com') && (await p.locator('.modal .mean a').getAttribute('href')).includes(encodeURIComponent((await p.locator('.modal .big').textContent()))));
+await p.click('#cl');
+const srt = await p.evaluate(async () => { const m = await import('/app.js'); const r = m.parseTranscript('WEBVTT\n\n1\n00:00:01,000 --> 00:00:03,000\nمرحبا بكم\n\n2\n00:00:05.500 --> 00:00:07.000\nشكرا'); return r.words.map((w) => [w.ar, w.t, w.line]); });
+ok('SRT/VTT parsed with correct start times', srt.length === 3 && srt[0][1] === 1 && srt[2][0] === 'شكرا' && srt[2][1] === 5.5 && srt[2][2] === 1, JSON.stringify(srt));
+const none = await p.evaluate(async () => (await import('/app.js')).parseTranscript('hello world\nno times here').words.length);
+ok('text without timestamps gives no words (no crash)', none === 0);
+
 p = await mk('iPad (gen 7)'); await p.goto(BASE); await p.click('.lcard'); ok('tablet layout fits', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 ok('no JS errors', errors.length === 0, errors.join('|'));
 await browser.close(); srv.close(); console.log(fails ? `\n${fails} FAILED` : '\nALL TESTS PASSED'); process.exit(fails ? 1 : 0);
