@@ -157,7 +157,7 @@ export function parseTranscript(text) {
   }
   segs.sort((a, b) => a.t - b.t); const words = [], lines = [];
   segs.forEach((g, i) => {
-    const toks = g.text.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').split(/\s+/).map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '')).filter((w) => /[\u0600-\u06FF]/.test(w));
+    const toks = g.text.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, '')).filter((w) => /[\u0600-\u06FF]/.test(w));
     if (!toks.length) return;
     const dur = Math.min(g.end != null ? g.end - g.t : (segs[i + 1]?.t ?? g.t + 4) - g.t, 8) * 0.9 || 2, total = toks.reduce((a, w) => a + w.length, 0), line = lines.length; let at = g.t;
     lines.push({ es: '', en: '' });

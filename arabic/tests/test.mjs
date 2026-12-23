@@ -47,6 +47,8 @@ await p.click('#cl');
 const srt = await p.evaluate(async () => { const m = await import('/app.js'); const r = m.parseTranscript('WEBVTT\n\n1\n00:00:01,000 --> 00:00:03,000\nمرحبا بكم\n\n2\n00:00:05.500 --> 00:00:07.000\nشكرا'); return r.words.map((w) => [w.ar, w.t, w.line]); });
 ok('SRT/VTT parsed with correct start times', srt.length === 3 && srt[0][1] === 1 && srt[2][0] === 'شكرا' && srt[2][1] === 5.5 && srt[2][2] === 1, JSON.stringify(srt));
 const none = await p.evaluate(async () => (await import('/app.js')).parseTranscript('hello world\nno times here').words.length);
+const vow = await p.evaluate(async () => (await import('/app.js')).parseTranscript('0:01 مَرْحَبًا، كيف؟').words.map((w) => w.ar));
+ok('voweled words keep diacritics, Arabic punctuation removed', vow[0] === 'مَرْحَبًا' && vow[1] === 'كيف', JSON.stringify(vow));
 ok('text without timestamps gives no words (no crash)', none === 0);
 
 p = await mk('iPad (gen 7)'); await p.goto(BASE); await p.click('.lcard'); ok('tablet layout fits', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
