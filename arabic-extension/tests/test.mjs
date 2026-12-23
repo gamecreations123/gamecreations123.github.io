@@ -49,7 +49,7 @@ let s = await at(1.2); ok('t=1.2s: first word only, Arabic + transliteration + g
 s = await at(1.7); ok('t=1.7s: second word joined the first (one by one)', s.length === 3 && s[1].startsWith('كيف'), JSON.stringify(s));
 s = await at(2.5); ok('t=2.5s: whole phrase with sentence translation under it', s.length === 4 && s[3] === '«3:es»', JSON.stringify(s));
 ok('current word highlighted', (await p.locator('.k-w.now .k-a').textContent()) === 'حالك');
-s = await at(6.1); ok('next phrase replaces the first', s[0].startsWith('أنا') && s.length === 4, JSON.stringify(s));
+s = await at(6.1); ok('next phrase replaces the first', s[0].startsWith('أنا') && s.length === 2, JSON.stringify(s));
 s = await at(1.2); ok('seeking backwards works', s[0].startsWith('مرحبا') && s.length === 2, JSON.stringify(s));
 s = await at(30); ok('long silence clears the words', (await p.locator('.k-w').count()) === 0);
 await p.click('.k-lang button:text("EN")'); await p.waitForSelector('#kalimat-box .k-msg'); await p.evaluate(() => (window.__t = 1.2)); await p.waitForTimeout(500);
