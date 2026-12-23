@@ -16,20 +16,21 @@ await p.click('.lcard'); await p.click('#pp');
 const seen = []; for (let i = 0; i < 40; i++) { seen.push(await p.locator('.w').count()); await p.waitForTimeout(100); }
 ok('words appear one by one while playing (1 → 2 → 3, then next phrase restarts at 1)', seen.includes(1) && seen.includes(2) && seen.includes(3), seen.join());
 await p.click('#rs'); await p.waitForTimeout(900);
-ok('first word is مرحبا and the caption shows transliteration + Spanish', (await p.locator('.w').first().textContent()) === 'مرحبا' && (await p.locator('#cap').textContent()).includes('hola'), await p.locator('#cap').textContent());
+ok('gloss under each word + sentence translation in the caption', (await p.locator('.w .a').first().textContent()) === 'مرحبا' && (await p.locator('.w .g').first().textContent()) === 'hola' && (await p.locator('#cap').textContent()).includes('¿Cómo estás?'), await p.locator('#words').textContent());
 await p.click('.w >> nth=0'); ok('tapping a word pauses and opens its card', (await p.locator('.modal .big').textContent()) === 'مرحبا' && (await p.locator('.modal').textContent()).includes('marḥaban'));
 await p.click('#sv'); ok('word can be saved', (await p.locator('#sv').textContent()).includes('Guardada'));
-await p.click('#cl'); await p.click('[data-lang=en]'); ok('English meanings', (await p.locator('#cap').textContent()).includes('hello') || (await p.locator('.tl').first().textContent()).includes('hello'));
+await p.click('#cl'); await p.click('[data-lang=en]'); ok('English meanings', (await p.locator('.tl').first().textContent()).includes('Hello! How are you?'));
 await p.click('.nav a >> nth=1'); await p.waitForSelector('.vrow'); ok('saved word listed in Words', (await p.locator('.vrow').count()) === 1 && (await p.locator('.vrow').textContent()).includes('hello'), await p.locator('.vrow').allTextContents().then(String));
 await p.reload(); await p.click('.nav a >> nth=1'); await p.waitForSelector('.vrow'); ok('saved words persist after reload', (await p.locator('.vrow').count()) === 1);
 await p.click('[data-del]'); ok('word can be removed', (await p.locator('.vrow').count()) === 0);
 
 // create a lesson (practice clock, no video): stamp every word, save, play it
-await p.click('.nav a >> nth=2'); await p.fill('#ti', 'Mi lección'); await p.fill('#wl', 'مرحبا | marḥaban | hola | hello\nكتاب | kitāb | libro | book\n\nشكرا | shukran | gracias | thank you');
+await p.click('.nav a >> nth=2'); await p.fill('#ti', 'Mi lección'); await p.fill('#wl', 'مرحبا | marḥaban | hola | hello\nكتاب | kitāb | libro | book\n= Hola, libro | Hello, book\n\nشكرا | shukran | gracias | thank you\n= Gracias | Thanks');
 await p.click('#go'); await p.click('#pp'); await p.waitForTimeout(600); await p.click('#mk'); await p.waitForTimeout(500); await p.click('#mk'); await p.waitForTimeout(500); await p.click('#mk');
 ok('timing tool reports all words marked', (await p.locator('#fin').textContent()).includes('Done'));
 await p.click('#sv'); await p.waitForSelector('.words', { state: 'attached' }); ok('saved lesson opens', (await p.locator('h2').first().textContent()) === 'Mi lección');
-await p.goto(BASE); ok('custom lesson persists', (await p.locator('.lcard').count()) === 2);
+await p.goto(BASE); ok('sentence translations saved from the creator', JSON.stringify(JSON.parse(await p.evaluate(() => localStorage.getItem('kalimat.lessons')))[0].lines) === JSON.stringify([{ es: 'Hola, libro', en: 'Hello, book' }, { es: 'Gracias', en: 'Thanks' }]));
+ok('custom lesson persists', (await p.locator('.lcard').count()) === 2);
 ok('no horizontal overflow on phone', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 await p.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/arabic-home.png' : '/dev/null' });
 await p.click('.lcard >> nth=0'); await p.click('#pp'); await p.waitForTimeout(1500); await p.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + '/arabic-lesson.png' : '/dev/null' });

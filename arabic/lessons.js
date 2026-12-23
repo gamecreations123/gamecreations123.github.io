@@ -1,8 +1,9 @@
 // Built-in demo lesson. videoId '' = practice mode (a simulated clock, no video) so the app can be tried without any video.
 // Lessons you create in the app are stored in your browser; see "New lesson".
-// Word fields: ar (Arabic), tr (transliteration), es, en, t (second the word starts), line (group shown together).
+// lines[n] = translation of phrase n. Word fields: ar (Arabic), tr (transliteration), es, en, t (second the word starts), line (group shown together).
 export const SAMPLE = [{
   id: 'demo-greetings', title: { es: 'Saludos básicos', en: 'Basic greetings' }, level: 'A1', videoId: '',
+  lines: [{ es: '¡Hola! ¿Cómo estás?', en: 'Hello! How are you?' }, { es: 'Estoy bien.', en: "I'm fine." }, { es: 'Muchas gracias.', en: 'Thank you very much.' }, { es: 'Me llamo Ali.', en: 'My name is Ali.' }],
   words: [
     { ar: 'مرحبا', tr: 'marḥaban', es: 'hola', en: 'hello', t: 0.5, line: 0 },
     { ar: 'كيف', tr: 'kayfa', es: 'cómo', en: 'how', t: 2.0, line: 0 },

@@ -10,18 +10,19 @@ let lang = store.get('lang', 'es');
 const UI = {
   es: { lessons: 'Lecciones', words: 'Palabras', create: 'Crear', newLesson: 'Nueva lección', demo: 'Práctica (sin vídeo)', pressPlay: 'Pulsa ▶ para empezar', play: '▶ Reproducir', pause: '⏸ Pausa', restart: '↺ Reiniciar',
     save: '☆ Guardar palabra', saved: '★ Guardada', replay: '↺ Repetir', close: 'Cerrar', noWords: 'Aún no has guardado palabras. Toca una palabra en una lección para guardarla.', del: 'Quitar',
-    title: 'Título', video: 'Enlace o ID de YouTube (opcional)', wordsLbl: 'Palabras', wordsHelp: 'Una palabra por línea: árabe | transliteración | español | inglés. Deja una línea en blanco para empezar una nueva frase.',
+    title: 'Título', video: 'Enlace o ID de YouTube (opcional)', wordsLbl: 'Palabras', wordsHelp: 'Una palabra por línea: árabe | transliteración | español | inglés. Opcional: una línea «= español | inglés» con la traducción de la frase. Línea en blanco = nueva frase.',
     prepare: 'Preparar sincronización', markTitle: 'Marca cada palabra justo cuando se dice', mark: 'MARCAR', undo: 'Deshacer', next: 'Siguiente palabra', done: 'Listo: todas marcadas', saveLesson: 'Guardar lección', download: 'Descargar JSON',
     errTitle: 'Escribe un título.', errWords: 'Añade al menos una palabra en árabe.', errYT: 'No se pudo cargar YouTube. Comprueba tu conexión.', saved1: 'Lección guardada', delLesson: 'Borrar lección', mine: 'Tuya', transcript: 'Transcripción', speed: 'Velocidad', tapHint: 'Toca una palabra para ver su significado', back: '← Volver' },
   en: { lessons: 'Lessons', words: 'Words', create: 'Create', newLesson: 'New lesson', demo: 'Practice (no video)', pressPlay: 'Press ▶ to start', play: '▶ Play', pause: '⏸ Pause', restart: '↺ Restart',
     save: '☆ Save word', saved: '★ Saved', replay: '↺ Replay', close: 'Close', noWords: 'No saved words yet. Tap a word in a lesson to save it.', del: 'Remove',
-    title: 'Title', video: 'YouTube link or ID (optional)', wordsLbl: 'Words', wordsHelp: 'One word per line: Arabic | transliteration | Spanish | English. Leave a blank line to start a new phrase.',
+    title: 'Title', video: 'YouTube link or ID (optional)', wordsLbl: 'Words', wordsHelp: 'One word per line: Arabic | transliteration | Spanish | English. Optional: a line "= Spanish | English" with the sentence translation. Blank line = new phrase.',
     prepare: 'Prepare syncing', markTitle: 'Mark each word exactly when it is spoken', mark: 'MARK', undo: 'Undo', next: 'Next word', done: 'Done: all words marked', saveLesson: 'Save lesson', download: 'Download JSON',
     errTitle: 'Enter a title.', errWords: 'Add at least one Arabic word.', errYT: 'Could not load YouTube. Check your connection.', saved1: 'Lesson saved', delLesson: 'Delete lesson', mine: 'Yours', transcript: 'Transcript', speed: 'Speed', tapHint: 'Tap a word to see its meaning', back: '← Back' },
 };
 const T = (k) => UI[lang === 'en' ? 'en' : 'es'][k];
 const meaning = (w) => (lang === 'both' ? [w.es, w.en].filter(Boolean).join(' · ') : (w[lang] || w.es || w.en || ''));
 const ttl = (L) => (typeof L.title === 'string' ? L.title : L.title[lang === 'en' ? 'en' : 'es']);
+const sentence = (L, n) => { const x = L.lines?.[n]; return x ? (lang === 'both' ? [x.es, x.en].filter(Boolean).join(' · ') : x[lang] || x.es || x.en || '') : ''; };
 const lessons = () => [...SAMPLE, ...store.get('lessons', [])];
 const vocab = () => store.get('vocab', {});
 const toast = (m) => { const e = Object.assign(document.createElement('div'), { className: 'toast', textContent: m }); document.body.append(e); setTimeout(() => e.remove(), 1800); };
@@ -84,7 +85,7 @@ function lessonView(id) {
     <div class="controls"><button class="btn sm" id="pp"></button><button class="btn ghost sm" id="rs">${T('restart')}</button><span class="help">${T('speed')}</span>
       <div class="seg">${[0.5, 0.75, 1].map((r) => `<button data-rate="${r}" class="${r === 1 ? 'on' : ''}">${r}×</button>`).join('')}</div></div>
     <section class="stage" aria-live="polite"><div class="words" id="words"></div><div class="cap" id="cap"><span class="hint">${T('tapHint')}</span></div></section>
-    <h2>${T('transcript')}</h2><div class="tx">${lines.map((ln, i) => `<button class="tl" data-line="${i}"><div class="a">${ln.map((w) => esc(w.ar)).join(' ')}</div><div class="m">${esc(ln.map(meaning).join(' · '))}</div></button>`).join('')}</div>
+    <h2>${T('transcript')}</h2><div class="tx">${lines.map((ln, i) => `<button class="tl" data-line="${i}"><div class="a">${ln.map((w) => esc(w.ar)).join(' ')}</div><div class="m">${esc(sentence(L, ln[0].line) || ln.map(meaning).join(' · '))}</div></button>`).join('')}</div>
     ${L.custom ? `<button class="btn ghost sm" id="del" style="margin-top:16px">${T('delLesson')}</button>` : ''}`);
   const err = () => $('#video').insertAdjacentHTML('beforebegin', `<div class="err">${T('errYT')}</div>`);
   const player = makePlayer($('#video'), L.videoId, end, err), pp = $('#pp'); let key = '', curLine = -1, raf;
@@ -94,8 +95,8 @@ function lessonView(id) {
     const shown = i < 0 ? [] : W.filter((w) => w.line === W[i].line && w.t <= t), k = `${i < 0 ? -1 : W[i].line}:${shown.length}:${i}`;
     if (k !== key) {
       key = k;
-      $('#words').innerHTML = shown.map((w) => `<button class="w ${w === W[i] ? 'now' : ''}" data-i="${W.indexOf(w)}" lang="ar">${esc(w.ar)}</button>`).join('');
-      $('#cap').innerHTML = i < 0 ? `<span class="hint">${T('tapHint')}</span>` : `<b>${esc(W[i].tr)}</b><br>${esc(meaning(W[i]))}`;
+      $('#words').innerHTML = shown.map((w) => `<button class="w ${w === W[i] ? 'now' : ''}" data-i="${W.indexOf(w)}"><span class="a" lang="ar">${esc(w.ar)}</span><span class="g">${esc(meaning(w))}</span></button>`).join('');
+      $('#cap').innerHTML = i < 0 ? `<span class="hint">${T('tapHint')}</span>` : `<b>${esc(W[i].tr)}</b>${sentence(L, W[i].line) ? `<br>${esc(sentence(L, W[i].line))}` : ''}`;
       const ln = i < 0 ? -1 : lines.findIndex((l) => l[0].line === W[i].line);
       if (ln !== curLine) { curLine = ln; document.querySelectorAll('.tl').forEach((e, n) => e.classList.toggle('cur', n === ln)); }
     }
@@ -135,13 +136,14 @@ function vocabView() {
 
 // ---------- create a lesson: paste words, then stamp each one while the video plays ----------
 function parseWords(text) {
-  const out = []; let line = 0, gap = false;
+  const out = [], lines = []; let line = 0, gap = false;
   for (const raw of text.split('\n')) {
     if (!raw.trim()) { gap = out.length > 0; continue; }
+    if (raw.trim().startsWith('=')) { const [es = '', en = ''] = raw.trim().slice(1).split('|').map((x) => x.trim()); if (out.length) lines[gap ? line + 1 : line] = { es, en }; continue; }
     if (gap) { line++; gap = false; }
     const [ar, tr = '', es = '', en = ''] = raw.split('|').map((s) => s.trim()); if (ar) out.push({ ar, tr, es, en, line });
   }
-  return out;
+  return { words: out, lines };
 }
 function createView() {
   shell('create', `<div class="top"><h1>${T('newLesson')}</h1></div><div id="step1"><label for="ti">${T('title')}</label><input id="ti" maxlength="80">
@@ -149,13 +151,13 @@ function createView() {
     <textarea id="wl" dir="auto" placeholder="مرحبا | marḥaban | hola | hello"></textarea><p class="help">${T('wordsHelp')}</p><div id="e1"></div>
     <button class="btn block" id="go" style="margin-top:12px">${T('prepare')}</button></div><div id="step2" hidden></div>`);
   $('#go').onclick = () => {
-    const title = $('#ti').value.trim(), words = parseWords($('#wl').value), vid = ytId($('#yt').value), e = $('#e1');
+    const title = $('#ti').value.trim(), { words, lines } = parseWords($('#wl').value), vid = ytId($('#yt').value), e = $('#e1');
     if (!title) return (e.innerHTML = `<div class="err">${T('errTitle')}</div>`);
     if (!words.length) return (e.innerHTML = `<div class="err">${T('errWords')}</div>`);
-    $('#step1').hidden = true; timing(title, vid, words);
+    $('#step1').hidden = true; timing(title, vid, words, lines);
   };
 }
-function timing(title, vid, words) {
+function timing(title, vid, words, lines) {
   const s2 = $('#step2'); s2.hidden = false; let n = 0;
   s2.innerHTML = `<h2 style="margin-top:0">${T('markTitle')}</h2><div class="video" id="video"></div><div class="controls"><button class="btn sm" id="pp"></button><button class="btn ghost sm" id="rs">${T('restart')}</button>
     <div class="seg">${[0.5, 0.75, 1].map((r) => `<button data-rate="${r}" class="${r === 1 ? 'on' : ''}">${r}×</button>`).join('')}</div></div>
@@ -169,7 +171,7 @@ function timing(title, vid, words) {
     if (n >= words.length) { $('#sv').onclick = () => { const L = build(); store.set('lessons', [...store.get('lessons', []), L]); toast(T('saved1')); location.hash = '#/lesson/' + encodeURIComponent(L.id); };
       $('#dl').onclick = () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify(build(), null, 2)], { type: 'application/json' })), download: 'lesson.json' }); a.click(); URL.revokeObjectURL(a.href); }; }
   };
-  const build = () => ({ id: 'u' + Date.now().toString(36), title, level: '', videoId: vid, custom: true, words });
+  const build = () => ({ id: 'u' + Date.now().toString(36), title, level: '', videoId: vid, custom: true, words, lines });
   const mark = () => { if (n < words.length) { words[n].t = Math.round(player.time() * 100) / 100; n++; refresh(); } };
   const keys = (e) => { if (e.code === 'Space' && !/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)) { e.preventDefault(); mark(); } }; addEventListener('keydown', keys);
   $('#mk').onclick = mark; $('#un').onclick = () => { if (n) { n--; refresh(); } };
