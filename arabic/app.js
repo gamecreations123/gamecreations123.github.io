@@ -12,12 +12,12 @@ const UI = {
     save: '☆ Guardar palabra', saved: '★ Guardada', replay: '↺ Repetir', close: 'Cerrar', noWords: 'Aún no has guardado palabras. Toca una palabra en una lección para guardarla.', del: 'Quitar',
     title: 'Título', video: 'Enlace o ID de YouTube (opcional)', wordsLbl: 'Palabras', wordsHelp: 'Una palabra por línea: árabe | transliteración | español | inglés. Opcional: una línea «= español | inglés» con la traducción de la frase. Línea en blanco = nueva frase.',
     prepare: 'Preparar sincronización', markTitle: 'Marca cada palabra justo cuando se dice', mark: 'MARCAR', undo: 'Deshacer', next: 'Siguiente palabra', done: 'Listo: todas marcadas', saveLesson: 'Guardar lección', download: 'Descargar JSON',
-    errTitle: 'Escribe un título.', errWords: 'Añade al menos una palabra en árabe.', errYT: 'No se pudo cargar YouTube. Comprueba tu conexión.', saved1: 'Lección guardada', delLesson: 'Borrar lección', mine: 'Tuya', transcript: 'Transcripción', speed: 'Velocidad', tapHint: 'Toca una palabra para ver su significado', back: '← Volver' },
+    impTitle: 'O importa la transcripción del vídeo', impHelp: 'En YouTube abre el vídeo → «…más» → «Mostrar transcripción», selecciona todo el texto, cópialo y pégalo aquí (también vale un archivo SRT/VTT). Las palabras saldrán solas.', impBtn: 'Crear lección desde la transcripción', errTr: 'No encontré texto en árabe con tiempos (ej. 0:05).', lookup: 'Buscar significado ↗', errTitle: 'Escribe un título.', errWords: 'Añade al menos una palabra en árabe.', errYT: 'No se pudo cargar YouTube. Comprueba tu conexión.', saved1: 'Lección guardada', delLesson: 'Borrar lección', mine: 'Tuya', transcript: 'Transcripción', speed: 'Velocidad', tapHint: 'Toca una palabra para ver su significado', back: '← Volver' },
   en: { lessons: 'Lessons', words: 'Words', create: 'Create', newLesson: 'New lesson', demo: 'Practice (no video)', pressPlay: 'Press ▶ to start', play: '▶ Play', pause: '⏸ Pause', restart: '↺ Restart',
     save: '☆ Save word', saved: '★ Saved', replay: '↺ Replay', close: 'Close', noWords: 'No saved words yet. Tap a word in a lesson to save it.', del: 'Remove',
     title: 'Title', video: 'YouTube link or ID (optional)', wordsLbl: 'Words', wordsHelp: 'One word per line: Arabic | transliteration | Spanish | English. Optional: a line "= Spanish | English" with the sentence translation. Blank line = new phrase.',
     prepare: 'Prepare syncing', markTitle: 'Mark each word exactly when it is spoken', mark: 'MARK', undo: 'Undo', next: 'Next word', done: 'Done: all words marked', saveLesson: 'Save lesson', download: 'Download JSON',
-    errTitle: 'Enter a title.', errWords: 'Add at least one Arabic word.', errYT: 'Could not load YouTube. Check your connection.', saved1: 'Lesson saved', delLesson: 'Delete lesson', mine: 'Yours', transcript: 'Transcript', speed: 'Speed', tapHint: 'Tap a word to see its meaning', back: '← Back' },
+    impTitle: 'Or import the video transcript', impHelp: 'On YouTube open the video → “…more” → “Show transcript”, select all the text, copy it and paste it here (an SRT/VTT file works too). Words will appear on their own.', impBtn: 'Create lesson from transcript', errTr: 'No Arabic text with timestamps found (e.g. 0:05).', lookup: 'Look up meaning ↗', errTitle: 'Enter a title.', errWords: 'Add at least one Arabic word.', errYT: 'Could not load YouTube. Check your connection.', saved1: 'Lesson saved', delLesson: 'Delete lesson', mine: 'Yours', transcript: 'Transcript', speed: 'Speed', tapHint: 'Tap a word to see its meaning', back: '← Back' },
 };
 const T = (k) => UI[lang === 'en' ? 'en' : 'es'][k];
 const meaning = (w) => (lang === 'both' ? [w.es, w.en].filter(Boolean).join(' · ') : (w[lang] || w.es || w.en || ''));
@@ -96,7 +96,7 @@ function lessonView(id) {
     if (k !== key) {
       key = k;
       $('#words').innerHTML = shown.map((w) => `<button class="w ${w === W[i] ? 'now' : ''}" data-i="${W.indexOf(w)}"><span class="a" lang="ar">${esc(w.ar)}</span><span class="g">${esc(meaning(w))}</span></button>`).join('');
-      $('#cap').innerHTML = i < 0 ? `<span class="hint">${T('tapHint')}</span>` : `<b>${esc(W[i].tr)}</b>${sentence(L, W[i].line) ? `<br>${esc(sentence(L, W[i].line))}` : ''}`;
+      $('#cap').innerHTML = i < 0 ? `<span class="hint">${T('tapHint')}</span>` : `<b>${esc(W[i].tr)}</b>${W[i].tr && sentence(L, W[i].line) ? '<br>' : ''}${esc(sentence(L, W[i].line))}`;
       const ln = i < 0 ? -1 : lines.findIndex((l) => l[0].line === W[i].line);
       if (ln !== curLine) { curLine = ln; document.querySelectorAll('.tl').forEach((e, n) => e.classList.toggle('cur', n === ln)); }
     }
@@ -116,7 +116,7 @@ function wordCard(w, replay, onClose) {
     const on = !!vocab()[w.ar];
     $('.modal-back')?.remove();
     document.body.insertAdjacentHTML('beforeend', `<div class="modal-back"><div class="modal" role="dialog" aria-modal="true"><div class="big" lang="ar">${esc(w.ar)}</div><div class="tr">${esc(w.tr)}</div>
-      <div class="mean">${esc(meaning(w))}</div><div class="row"><button class="btn ghost" id="rp">${T('replay')}</button><button class="btn" id="sv">${on ? T('saved') : T('save')}</button></div>
+      <div class="mean">${esc(meaning(w)) || `<a href="https://translate.google.com/?sl=ar&tl=${lang === 'en' ? 'en' : 'es'}&text=${encodeURIComponent(w.ar)}&op=translate" target="_blank" rel="noopener" style="color:var(--gold)">${T('lookup')}</a>`}</div><div class="row"><button class="btn ghost" id="rp">${T('replay')}</button><button class="btn" id="sv">${on ? T('saved') : T('save')}</button></div>
       <button class="btn ghost block" id="cl" style="margin-top:10px">${T('close')}</button></div></div>`);
     $('#sv').onclick = () => { const v = vocab(); v[w.ar] ? delete v[w.ar] : (v[w.ar] = { ar: w.ar, tr: w.tr, es: w.es, en: w.en }); store.set('vocab', v); render(); };
     $('#rp').onclick = () => { $('.modal-back').remove(); replay(); onClose(true); };
@@ -145,11 +145,40 @@ function parseWords(text) {
   }
   return { words: out, lines };
 }
+// Transcript (YouTube "Show transcript" copy, SRT or VTT) -> words. Each caption's words are spread over its duration by letter count.
+const TS = String.raw`(?:(\d+):)?(\d{1,2}):(\d{2})(?:[.,](\d+))?`, TS_LINE = new RegExp(`^\\s*${TS}(?:\\s*-->\\s*${TS})?\\s*(.*)$`);
+const secs = (h, m, s, f) => (+h || 0) * 3600 + +m * 60 + +s + (f ? +('0.' + f) : 0);
+export function parseTranscript(text) {
+  const segs = []; let cur = null;
+  for (const raw of text.replace(/\r/g, '').split('\n')) {
+    const line = raw.trim(), m = line.match(TS_LINE);
+    if (m) { cur = { t: secs(m[1], m[2], m[3], m[4]), end: m[6] ? secs(m[5], m[6], m[7], m[8]) : null, text: m[9] || '' }; segs.push(cur); }
+    else if (cur && line && !/^(WEBVTT|\d+)$/.test(line)) cur.text += ' ' + line;
+  }
+  segs.sort((a, b) => a.t - b.t); const words = [], lines = [];
+  segs.forEach((g, i) => {
+    const toks = g.text.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').split(/\s+/).map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '')).filter((w) => /[\u0600-\u06FF]/.test(w));
+    if (!toks.length) return;
+    const dur = Math.min(g.end != null ? g.end - g.t : (segs[i + 1]?.t ?? g.t + 4) - g.t, 8) * 0.9 || 2, total = toks.reduce((a, w) => a + w.length, 0), line = lines.length; let at = g.t;
+    lines.push({ es: '', en: '' });
+    toks.forEach((ar) => { words.push({ ar, tr: '', es: '', en: '', t: Math.round(at * 100) / 100, line }); at += (ar.length / total) * dur; });
+  });
+  return { words, lines };
+}
 function createView() {
   shell('create', `<div class="top"><h1>${T('newLesson')}</h1></div><div id="step1"><label for="ti">${T('title')}</label><input id="ti" maxlength="80">
     <label for="yt">${T('video')}</label><input id="yt" placeholder="https://youtu.be/…" inputmode="url"><label for="wl">${T('wordsLbl')}</label>
     <textarea id="wl" dir="auto" placeholder="مرحبا | marḥaban | hola | hello"></textarea><p class="help">${T('wordsHelp')}</p><div id="e1"></div>
-    <button class="btn block" id="go" style="margin-top:12px">${T('prepare')}</button></div><div id="step2" hidden></div>`);
+    <button class="btn block" id="go" style="margin-top:12px">${T('prepare')}</button>
+    <h2>${T('impTitle')}</h2><p class="help">${T('impHelp')}</p><textarea id="tr" dir="auto" style="min-height:120px"></textarea><div id="e2"></div>
+    <button class="btn block" id="imp" style="margin-top:12px">${T('impBtn')}</button></div><div id="step2" hidden></div>`);
+  $('#imp').onclick = () => {
+    const title = $('#ti').value.trim(), { words, lines } = parseTranscript($('#tr').value), e = $('#e2');
+    if (!title) return (e.innerHTML = `<div class="err">${T('errTitle')}</div>`);
+    if (!words.length) return (e.innerHTML = `<div class="err">${T('errTr')}</div>`);
+    const L = { id: 'u' + Date.now().toString(36), title, level: '', videoId: ytId($('#yt').value), custom: true, words, lines };
+    store.set('lessons', [...store.get('lessons', []), L]); location.hash = '#/lesson/' + encodeURIComponent(L.id);
+  };
   $('#go').onclick = () => {
     const title = $('#ti').value.trim(), { words, lines } = parseWords($('#wl').value), vid = ytId($('#yt').value), e = $('#e1');
     if (!title) return (e.innerHTML = `<div class="err">${T('errTitle')}</div>`);
