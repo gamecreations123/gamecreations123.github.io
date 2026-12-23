@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Kalimat · Arabic subtitles word by word",
+  "version": "0.1.0",
+  "description": "Under any YouTube video with Arabic captions, the Arabic words appear one by one as they are spoken, with transliteration and translation.",
+  "icons": { "192": "icon-192.png", "512": "icon-512.png" },
+  "permissions": ["storage"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [{ "matches": ["https://www.youtube.com/*"], "js": ["words.js", "content.js"], "css": ["content.css"], "run_at": "document_idle" }]
+}
